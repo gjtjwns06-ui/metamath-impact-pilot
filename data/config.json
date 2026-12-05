@@ -1,0 +1,31 @@
+{
+  "source": "https://github.com/metamath/set.mm",
+  "baseline_commit": "cb3aae8cfd0a0552caba4f313f22239b843d232a",
+  "baseline_as_of": "2024-08-31",
+  "end_commit": "a5c3929d02dcd7c8fa2ec7541ec8de7b3835e38c",
+  "observation_end": "2025-02-28",
+  "extraction_mode": "first-parent replay verified against Git blob IDs",
+  "horizon_days": 30,
+  "train_cutoffs": [
+    "2024-09-30",
+    "2024-10-30",
+    "2024-11-29"
+  ],
+  "test_cutoffs": [
+    "2024-12-29",
+    "2025-01-28"
+  ],
+  "sampling": {
+    "highest_baseline_degree": 600,
+    "other_baseline_hash_sample": 1200
+  },
+  "coverage": {
+    "full_baseline_theorems": 42809,
+    "retained_baseline_theorems": 1800,
+    "first_registration_theorems": 1414,
+    "retained_theorems": 3214,
+    "retained_edges": 28894,
+    "duplicate_formal_assertions_excluded": 667,
+    "set_mm_history_commits": 390
+  }
+}

@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+/metamath-history.git/
+/metamath-patches/
+/output/*.zip

@@ -1,0 +1,2136 @@
+{
+  "dataset": {
+    "theorem_count": 3214,
+    "edge_count": 28894,
+    "baseline_theorem_count": 1800,
+    "unknown_age_count": 1800,
+    "field_counts": {
+      "BASIC ALGEBRAIC STRUCTURES": 85,
+      "BASIC CATEGORY THEORY": 33,
+      "BASIC LINEAR ALGEBRA": 33,
+      "BASIC ORDER THEORY": 6,
+      "BASIC REAL AND COMPLEX ANALYSIS": 15,
+      "BASIC REAL AND COMPLEX FUNCTIONS": 57,
+      "BASIC STRUCTURES": 65,
+      "BASIC TOPOLOGY": 63,
+      "CLASSICAL FIRST-ORDER LOGIC WITH EQUALITY": 314,
+      "COMPLEX HILBERT SPACE EXPLORER (DEPRECATED)": 33,
+      "COMPLEX TOPOLOGICAL VECTOR SPACES (DEPRECATED)": 10,
+      "ELEMENTARY GEOMETRY": 13,
+      "ELEMENTARY NUMBER THEORY": 24,
+      "GRAPH THEORY": 28,
+      "GUIDES AND MISCELLANEA": 1,
+      "REAL AND COMPLEX NUMBERS": 229,
+      "SUPPLEMENTARY MATERIAL (USERS' MATHBOXES)": 1563,
+      "SURREAL NUMBERS": 27,
+      "TG (TARSKI-GROTHENDIECK) SET THEORY": 4,
+      "ZF (ZERMELO-FRAENKEL) SET THEORY": 603,
+      "ZFC (ZERMELO-FRAENKEL WITH CHOICE) SET THEORY": 8
+    }
+  },
+  "config": {
+    "source": "https://github.com/metamath/set.mm",
+    "baseline_commit": "cb3aae8cfd0a0552caba4f313f22239b843d232a",
+    "baseline_as_of": "2024-08-31",
+    "end_commit": "a5c3929d02dcd7c8fa2ec7541ec8de7b3835e38c",
+    "observation_end": "2025-02-28",
+    "extraction_mode": "first-parent replay verified against Git blob IDs",
+    "horizon_days": 30,
+    "train_cutoffs": [
+      "2024-09-30",
+      "2024-10-30",
+      "2024-11-29"
+    ],
+    "test_cutoffs": [
+      "2024-12-29",
+      "2025-01-28"
+    ],
+    "sampling": {
+      "highest_baseline_degree": 600,
+      "other_baseline_hash_sample": 1200
+    },
+    "coverage": {
+      "full_baseline_theorems": 42809,
+      "retained_baseline_theorems": 1800,
+      "first_registration_theorems": 1414,
+      "retained_theorems": 3214,
+      "retained_edges": 28894,
+      "duplicate_formal_assertions_excluded": 667,
+      "set_mm_history_commits": 390
+    },
+    "cascade_gamma": 0.5,
+    "low_degree_max": 2,
+    "rank_k": 10
+  },
+  "software": {
+    "python": "3.13.5",
+    "numpy": "2.2.2",
+    "scikit-learn": "1.8.0"
+  },
+  "models": {
+    "feature_names": [
+      "past_degree",
+      "recent_uses",
+      "previous_uses",
+      "recent_growth",
+      "age_days",
+      "age_left_censored",
+      "past_premises",
+      "past_descendants",
+      "field"
+    ],
+    "log1p_features": [
+      "age_days",
+      "past_degree",
+      "past_descendants",
+      "past_premises",
+      "previous_uses",
+      "recent_uses"
+    ],
+    "field_encoding": "training-only one hot, unknown categories mapped to all zeros",
+    "direct_expected": {
+      "algorithm": "Poisson regression with log link and L2 penalty",
+      "params": {
+        "alpha": 0.2,
+        "max_iter": 1000
+      },
+      "numeric_standardization": true,
+      "target": "direct_actual"
+    },
+    "direct_rf_and_cascade_rf": {
+      "algorithm": "two independent random forest regressors",
+      "params": {
+        "n_estimators": 160,
+        "max_depth": 10,
+        "min_samples_leaf": 4,
+        "random_state": 72026,
+        "n_jobs": 1
+      },
+      "targets": [
+        "direct_actual",
+        "cascade_actual"
+      ]
+    },
+    "surprise_forecast_oof": {
+      "algorithm": "random forest regressor on rolling past-only Poisson log residuals",
+      "params": {
+        "n_estimators": 160,
+        "max_depth": 10,
+        "min_samples_leaf": 4,
+        "random_state": 72026,
+        "n_jobs": 1
+      },
+      "target": "log1p(direct_actual) - log1p(Poisson mean from earlier folds)"
+    },
+    "surprise_forecast_gap": "log1p(direct_rf) - log1p(direct_expected)",
+    "surprise_recent_gap": "log1p(recent_uses) - log1p(direct_expected)",
+    "constant_target_fallback": "constant predictor equal to the training target value"
+  },
+  "evaluation": {
+    "target_window": "(cutoff, cutoff + horizon_days]",
+    "recent_window": "(cutoff - horizon_days, cutoff], truncated at baseline_as_of",
+    "low_degree": "past_degree <= 2",
+    "ndcg": "linear nonnegative target gain, predictor ties averaged",
+    "average_precision": "positive target vs all other targets, threshold ties grouped",
+    "precision_recall": "positive target at k, ties broken by theorem name",
+    "fitting": "one frozen train-only set of models for all held-out cutoffs"
+  },
+  "training": {
+    "row_count": 6737,
+    "residual_row_count": 4660,
+    "windows": [
+      {
+        "cutoff": "2024-09-30",
+        "horizon_end": "2024-10-30",
+        "candidate_count": 2077,
+        "new_theorem_count": 199,
+        "direct_positive_count": 454,
+        "cascade_positive_count": 551
+      },
+      {
+        "cutoff": "2024-10-30",
+        "horizon_end": "2024-11-29",
+        "candidate_count": 2276,
+        "new_theorem_count": 108,
+        "direct_positive_count": 308,
+        "cascade_positive_count": 424
+      },
+      {
+        "cutoff": "2024-11-29",
+        "horizon_end": "2024-12-29",
+        "candidate_count": 2384,
+        "new_theorem_count": 88,
+        "direct_positive_count": 244,
+        "cascade_positive_count": 346
+      }
+    ]
+  },
+  "test_windows": [
+    {
+      "cutoff": "2024-12-29",
+      "horizon_end": "2025-01-28",
+      "new_theorem_count": 333,
+      "all": {
+        "n_candidates": 2472,
+        "distributions": {
+          "direct_actual": {
+            "n": 2472,
+            "positive": 475,
+            "zero": 1997,
+            "negative": 0,
+            "sum": 2512.0,
+            "mean": 1.0161812297734627,
+            "median": 0.0,
+            "max": 92.0,
+            "min": 0.0
+          },
+          "cascade_actual": {
+            "n": 2472,
+            "positive": 556,
+            "zero": 1916,
+            "negative": 0,
+            "sum": 27940.0,
+            "mean": 11.302588996763754,
+            "median": 0.0,
+            "max": 311.0,
+            "min": 0.0
+          },
+          "surprise_actual": {
+            "n": 2472,
+            "positive": 460,
+            "zero": 0,
+            "negative": 2012,
+            "sum": 220.03920636835858,
+            "mean": 0.08901262393542014,
+            "median": -0.05063153212979084,
+            "max": 2.240522639623215,
+            "min": -1.1518012162702511
+          },
+          "cascade_discounted": {
+            "n": 2472,
+            "positive": 556,
+            "zero": 1916,
+            "negative": 0,
+            "sum": 7141.591125488281,
+            "mean": 2.888993173741214,
+            "median": 0.0,
+            "max": 149.6640625,
+            "min": 0.0
+          },
+          "direct_expected": {
+            "n": 2472,
+            "positive": 2472,
+            "zero": 0,
+            "negative": 0,
+            "sum": 747.1015622135503,
+            "mean": 0.30222555105726145,
+            "median": 0.06358887797543401,
+            "max": 15.597500385943347,
+            "min": 0.02157530016887797
+          }
+        },
+        "metrics": {
+          "direct_actual": {
+            "past_degree": {
+              "k": 10,
+              "ndcg_at_k": 0.9757501242980657,
+              "average_precision": 0.8117294678643148,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.021052631578947368,
+              "spearman": 0.6546615771872234,
+              "mae": null
+            },
+            "recent_uses": {
+              "k": 10,
+              "ndcg_at_k": 0.8787333959846375,
+              "average_precision": 0.46819883537273843,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.021052631578947368,
+              "spearman": 0.5333810249796548,
+              "mae": 0.860032362459547
+            },
+            "direct_expected": {
+              "k": 10,
+              "ndcg_at_k": 0.9309666869453941,
+              "average_precision": 0.835352223096211,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.021052631578947368,
+              "spearman": 0.6084416804329096,
+              "mae": 0.891780325183369
+            },
+            "direct_rf": {
+              "k": 10,
+              "ndcg_at_k": 0.9276098961810109,
+              "average_precision": 0.8052057124180434,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.021052631578947368,
+              "spearman": 0.5987004607159618,
+              "mae": 0.8618461964548862
+            }
+          },
+          "cascade_actual": {
+            "past_degree": {
+              "k": 10,
+              "ndcg_at_k": 0.7309921494681177,
+              "average_precision": 0.857270294430886,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.017985611510791366,
+              "spearman": 0.7072423899345939,
+              "mae": null
+            },
+            "recent_uses": {
+              "k": 10,
+              "ndcg_at_k": 0.7298777420385302,
+              "average_precision": 0.48938427876081175,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.017985611510791366,
+              "spearman": 0.5360350655509013,
+              "mae": null
+            },
+            "past_descendants": {
+              "k": 10,
+              "ndcg_at_k": 0.9940008918177089,
+              "average_precision": 0.8851338573537376,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.017985611510791366,
+              "spearman": 0.7148569593632316,
+              "mae": null
+            },
+            "direct_expected": {
+              "k": 10,
+              "ndcg_at_k": 0.7497612376262559,
+              "average_precision": 0.8832383968239229,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.017985611510791366,
+              "spearman": 0.6534204094592878,
+              "mae": null
+            },
+            "cascade_rf": {
+              "k": 10,
+              "ndcg_at_k": 0.9695107769691228,
+              "average_precision": 0.8822677102307774,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.017985611510791366,
+              "spearman": 0.6508073842046393,
+              "mae": 9.618793726620012
+            }
+          },
+          "surprise_actual": {
+            "surprise_recent_gap": {
+              "k": 10,
+              "ndcg_at_k": 0.07561704776966616,
+              "average_precision": 0.26786070538600987,
+              "precision_at_k": 0.3,
+              "recall_at_k": 0.006521739130434782,
+              "spearman": 0.3300447745053112,
+              "mae": null
+            },
+            "surprise_forecast_gap": {
+              "k": 10,
+              "ndcg_at_k": 0.16145413773643633,
+              "average_precision": 0.3195952695432766,
+              "precision_at_k": 0.5,
+              "recall_at_k": 0.010869565217391304,
+              "spearman": 0.2639474404538448,
+              "mae": null
+            },
+            "surprise_forecast_oof": {
+              "k": 10,
+              "ndcg_at_k": 0.5958313763110832,
+              "average_precision": 0.1390230689085302,
+              "precision_at_k": 0.9,
+              "recall_at_k": 0.01956521739130435,
+              "spearman": 0.15513188223439464,
+              "mae": 0.24140447890375283
+            }
+          }
+        },
+        "pairwise_spearman": {
+          "direct_actual__cascade_actual": 0.9094811814939496,
+          "direct_actual__surprise_actual": 0.6589231598508577,
+          "cascade_actual__surprise_actual": 0.5106716889860153
+        },
+        "top_observed": {
+          "direct_actual": [
+            {
+              "theorem": "syl",
+              "past_degree": 645,
+              "recent_uses": 30,
+              "direct_actual": 92,
+              "direct_expected": 15.597500385943347,
+              "cascade_actual": 297,
+              "cascade_discounted": 149.6640625,
+              "surprise_actual": 1.7233473882889778
+            },
+            {
+              "theorem": "adantr",
+              "past_degree": 420,
+              "recent_uses": 13,
+              "direct_actual": 58,
+              "direct_expected": 9.378334838563376,
+              "cascade_actual": 227,
+              "cascade_discounted": 103.515625,
+              "surprise_actual": 1.7378169992136088
+            },
+            {
+              "theorem": "a1i",
+              "past_degree": 364,
+              "recent_uses": 15,
+              "direct_actual": 48,
+              "direct_expected": 11.363308909279652,
+              "cascade_actual": 311,
+              "cascade_discounted": 136.53125,
+              "surprise_actual": 1.3770871708025378
+            },
+            {
+              "theorem": "eqid",
+              "past_degree": 415,
+              "recent_uses": 7,
+              "direct_actual": 44,
+              "direct_expected": 7.2347076224399185,
+              "cascade_actual": 227,
+              "cascade_discounted": 67.66455078125,
+              "surprise_actual": 1.6983046310284546
+            },
+            {
+              "theorem": "simpr",
+              "past_degree": 267,
+              "recent_uses": 15,
+              "direct_actual": 44,
+              "direct_expected": 7.393530740975409,
+              "cascade_actual": 144,
+              "cascade_discounted": 72.9453125,
+              "surprise_actual": 1.679201230522708
+            },
+            {
+              "theorem": "syl2anc",
+              "past_degree": 344,
+              "recent_uses": 14,
+              "direct_actual": 40,
+              "direct_expected": 7.5798799859008685,
+              "cascade_actual": 163,
+              "cascade_discounted": 70.77587890625,
+              "surprise_actual": 1.5641521409595067
+            },
+            {
+              "theorem": "adantl",
+              "past_degree": 286,
+              "recent_uses": 4,
+              "direct_actual": 38,
+              "direct_expected": 4.329978457966957,
+              "cascade_actual": 204,
+              "cascade_discounted": 87.8515625,
+              "surprise_actual": 1.990214449617292
+            },
+            {
+              "theorem": "bitri",
+              "past_degree": 118,
+              "recent_uses": 2,
+              "direct_actual": 35,
+              "direct_expected": 2.8305036614164165,
+              "cascade_actual": 278,
+              "cascade_discounted": 89.64404296875,
+              "surprise_actual": 2.240522639623215
+            },
+            {
+              "theorem": "ex",
+              "past_degree": 202,
+              "recent_uses": 9,
+              "direct_actual": 34,
+              "direct_expected": 6.674570746136359,
+              "cascade_actual": 220,
+              "cascade_discounted": 77.494140625,
+              "surprise_actual": 1.5174356984223967
+            },
+            {
+              "theorem": "eqeltrd",
+              "past_degree": 111,
+              "recent_uses": 5,
+              "direct_actual": 26,
+              "direct_expected": 2.7567004116926674,
+              "cascade_actual": 93,
+              "cascade_discounted": 43.2109375,
+              "surprise_actual": 1.9722958439567502
+            }
+          ],
+          "cascade_actual": [
+            {
+              "theorem": "a1i",
+              "past_degree": 364,
+              "recent_uses": 15,
+              "direct_actual": 48,
+              "direct_expected": 11.363308909279652,
+              "cascade_actual": 311,
+              "cascade_discounted": 136.53125,
+              "surprise_actual": 1.3770871708025378
+            },
+            {
+              "theorem": "bicomi",
+              "past_degree": 25,
+              "recent_uses": 0,
+              "direct_actual": 6,
+              "direct_expected": 1.1908211912112499,
+              "cascade_actual": 310,
+              "cascade_discounted": 51.9521484375,
+              "surprise_actual": 1.1616337023559464
+            },
+            {
+              "theorem": "biimpi",
+              "past_degree": 73,
+              "recent_uses": 6,
+              "direct_actual": 9,
+              "direct_expected": 4.780176072973642,
+              "cascade_actual": 307,
+              "cascade_discounted": 73.6640625,
+              "surprise_actual": 0.5481509483215437
+            },
+            {
+              "theorem": "mpd",
+              "past_degree": 117,
+              "recent_uses": 2,
+              "direct_actual": 15,
+              "direct_expected": 3.6929292817835138,
+              "cascade_actual": 301,
+              "cascade_discounted": 94.359375,
+              "surprise_actual": 1.2265317544130778
+            },
+            {
+              "theorem": "biimpri",
+              "past_degree": 24,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 1.2590434107769413,
+              "cascade_actual": 298,
+              "cascade_discounted": 53.7694091796875,
+              "surprise_actual": 0.28367083455548914
+            },
+            {
+              "theorem": "syl",
+              "past_degree": 645,
+              "recent_uses": 30,
+              "direct_actual": 92,
+              "direct_expected": 15.597500385943347,
+              "cascade_actual": 297,
+              "cascade_discounted": 149.6640625,
+              "surprise_actual": 1.7233473882889778
+            },
+            {
+              "theorem": "impbii",
+              "past_degree": 43,
+              "recent_uses": 1,
+              "direct_actual": 9,
+              "direct_expected": 2.1082755265448827,
+              "cascade_actual": 289,
+              "cascade_discounted": 71.130859375,
+              "surprise_actual": 1.168517013663424
+            },
+            {
+              "theorem": "id",
+              "past_degree": 129,
+              "recent_uses": 3,
+              "direct_actual": 14,
+              "direct_expected": 4.0032987561718585,
+              "cascade_actual": 284,
+              "cascade_discounted": 83.794921875,
+              "surprise_actual": 1.0979527549739072
+            },
+            {
+              "theorem": "bitri",
+              "past_degree": 118,
+              "recent_uses": 2,
+              "direct_actual": 35,
+              "direct_expected": 2.8305036614164165,
+              "cascade_actual": 278,
+              "cascade_discounted": 89.64404296875,
+              "surprise_actual": 2.240522639623215
+            },
+            {
+              "theorem": "a1d",
+              "past_degree": 25,
+              "recent_uses": 0,
+              "direct_actual": 6,
+              "direct_expected": 1.3392100628614765,
+              "cascade_actual": 267,
+              "cascade_discounted": 67.0546875,
+              "surprise_actual": 1.0960968566523772
+            }
+          ],
+          "surprise_actual": [
+            {
+              "theorem": "bitri",
+              "past_degree": 118,
+              "recent_uses": 2,
+              "direct_actual": 35,
+              "direct_expected": 2.8305036614164165,
+              "cascade_actual": 278,
+              "cascade_discounted": 89.64404296875,
+              "surprise_actual": 2.240522639623215
+            },
+            {
+              "theorem": "inidm",
+              "past_degree": 11,
+              "recent_uses": 0,
+              "direct_actual": 12,
+              "direct_expected": 0.4621740994923802,
+              "cascade_actual": 18,
+              "cascade_discounted": 14.375,
+              "surprise_actual": 2.1850249201236562
+            },
+            {
+              "theorem": "syl2an2r",
+              "past_degree": 9,
+              "recent_uses": 1,
+              "direct_actual": 11,
+              "direct_expected": 0.3840706066576943,
+              "cascade_actual": 24,
+              "cascade_discounted": 14.96875,
+              "surprise_actual": 2.159877777522647
+            },
+            {
+              "theorem": "eqsstrdi",
+              "past_degree": 11,
+              "recent_uses": 0,
+              "direct_actual": 10,
+              "direct_expected": 0.3300623148605884,
+              "cascade_actual": 17,
+              "cascade_discounted": 12.4375,
+              "surprise_actual": 2.112669478383651
+            },
+            {
+              "theorem": "3bitr4i",
+              "past_degree": 39,
+              "recent_uses": 0,
+              "direct_actual": 12,
+              "direct_expected": 0.6268261160844828,
+              "cascade_actual": 60,
+              "cascade_discounted": 22.2578125,
+              "surprise_actual": 2.0783184088853672
+            },
+            {
+              "theorem": "imbi1i",
+              "past_degree": 12,
+              "recent_uses": 0,
+              "direct_actual": 10,
+              "direct_expected": 0.3805717530866328,
+              "cascade_actual": 37,
+              "cascade_discounted": 15.9375,
+              "surprise_actual": 2.07539754560264
+            },
+            {
+              "theorem": "ffnd",
+              "past_degree": 35,
+              "recent_uses": 0,
+              "direct_actual": 13,
+              "direct_expected": 0.7842253765849369,
+              "cascade_actual": 21,
+              "cascade_discounted": 16.25,
+              "surprise_actual": 2.0600729712702326
+            },
+            {
+              "theorem": "0ss",
+              "past_degree": 9,
+              "recent_uses": 0,
+              "direct_actual": 9,
+              "direct_expected": 0.2963238967181889,
+              "cascade_actual": 43,
+              "cascade_discounted": 13.0625,
+              "surprise_actual": 2.043052605981596
+            },
+            {
+              "theorem": "anbi12i",
+              "past_degree": 26,
+              "recent_uses": 0,
+              "direct_actual": 11,
+              "direct_expected": 0.5836462099152504,
+              "cascade_actual": 60,
+              "cascade_discounted": 22.515625,
+              "surprise_actual": 2.0251767336688427
+            },
+            {
+              "theorem": "syl21anc",
+              "past_degree": 27,
+              "recent_uses": 1,
+              "direct_actual": 12,
+              "direct_expected": 0.7608445839421326,
+              "cascade_actual": 18,
+              "cascade_discounted": 14.75,
+              "surprise_actual": 1.9991557862758884
+            }
+          ]
+        }
+      },
+      "low_degree": {
+        "n_candidates": 1774,
+        "distributions": {
+          "direct_actual": {
+            "n": 1774,
+            "positive": 43,
+            "zero": 1731,
+            "negative": 0,
+            "sum": 64.0,
+            "mean": 0.036076662908680945,
+            "median": 0.0,
+            "max": 5.0,
+            "min": 0.0
+          },
+          "cascade_actual": {
+            "n": 1774,
+            "positive": 60,
+            "zero": 1714,
+            "negative": 0,
+            "sum": 798.0,
+            "mean": 0.44983089064261556,
+            "median": 0.0,
+            "max": 44.0,
+            "min": 0.0
+          },
+          "surprise_actual": {
+            "n": 1774,
+            "positive": 43,
+            "zero": 0,
+            "negative": 1731,
+            "sum": -67.03953675093237,
+            "mean": -0.03779004326433617,
+            "median": -0.05160718194095314,
+            "max": 1.7281113638784888,
+            "min": -0.5544185514804568
+          },
+          "cascade_discounted": {
+            "n": 1774,
+            "positive": 60,
+            "zero": 1714,
+            "negative": 0,
+            "sum": 174.724609375,
+            "mean": 0.09849188803551297,
+            "median": 0.0,
+            "max": 8.828125,
+            "min": 0.0
+          },
+          "direct_expected": {
+            "n": 1774,
+            "positive": 1774,
+            "zero": 0,
+            "negative": 0,
+            "sum": 108.55155808782922,
+            "mean": 0.0611902807710424,
+            "median": 0.0539419166507321,
+            "max": 0.7409284301700618,
+            "min": 0.02157530016887797
+          }
+        },
+        "metrics": {
+          "direct_actual": {
+            "past_degree": {
+              "k": 10,
+              "ndcg_at_k": 0.05167092501853953,
+              "average_precision": 0.046216037472166044,
+              "precision_at_k": 0.2,
+              "recall_at_k": 0.046511627906976744,
+              "spearman": 0.08741374040076345,
+              "mae": null
+            },
+            "recent_uses": {
+              "k": 10,
+              "ndcg_at_k": 0.13729235987406382,
+              "average_precision": 0.04679041801036505,
+              "precision_at_k": 0.3,
+              "recall_at_k": 0.06976744186046512,
+              "spearman": 0.09402519062948834,
+              "mae": 0.050169109357384445
+            },
+            "direct_expected": {
+              "k": 10,
+              "ndcg_at_k": 0.0,
+              "average_precision": 0.08328792366281625,
+              "precision_at_k": 0.0,
+              "recall_at_k": 0.0,
+              "spearman": 0.09887569698923154,
+              "mae": 0.09305637259189499
+            },
+            "direct_rf": {
+              "k": 10,
+              "ndcg_at_k": 0.0619862488976716,
+              "average_precision": 0.04337145236306679,
+              "precision_at_k": 0.1,
+              "recall_at_k": 0.023255813953488372,
+              "spearman": 0.07549665697160472,
+              "mae": 0.05033903508680319
+            }
+          },
+          "cascade_actual": {
+            "past_degree": {
+              "k": 10,
+              "ndcg_at_k": 0.06647130740695532,
+              "average_precision": 0.08486981263756913,
+              "precision_at_k": 0.2,
+              "recall_at_k": 0.03333333333333333,
+              "spearman": 0.16954836275799323,
+              "mae": null
+            },
+            "recent_uses": {
+              "k": 10,
+              "ndcg_at_k": 0.026155770996287377,
+              "average_precision": 0.08153451083552549,
+              "precision_at_k": 0.5,
+              "recall_at_k": 0.08333333333333333,
+              "spearman": 0.16655546556201037,
+              "mae": null
+            },
+            "past_descendants": {
+              "k": 10,
+              "ndcg_at_k": 0.2597039511037501,
+              "average_precision": 0.11075368921589901,
+              "precision_at_k": 0.1,
+              "recall_at_k": 0.016666666666666666,
+              "spearman": 0.16828581308858437,
+              "mae": null
+            },
+            "direct_expected": {
+              "k": 10,
+              "ndcg_at_k": 0.09759243225711639,
+              "average_precision": 0.1598793391788429,
+              "precision_at_k": 0.2,
+              "recall_at_k": 0.03333333333333333,
+              "spearman": 0.1258288618307119,
+              "mae": null
+            },
+            "cascade_rf": {
+              "k": 10,
+              "ndcg_at_k": 0.2864045806876863,
+              "average_precision": 0.12249290875829001,
+              "precision_at_k": 0.3,
+              "recall_at_k": 0.05,
+              "spearman": 0.10768899973912692,
+              "mae": 0.4691705887339602
+            }
+          },
+          "surprise_actual": {
+            "surprise_recent_gap": {
+              "k": 10,
+              "ndcg_at_k": 0.20739184712593192,
+              "average_precision": 0.09277110275320966,
+              "precision_at_k": 0.2,
+              "recall_at_k": 0.046511627906976744,
+              "spearman": 0.8438767114491621,
+              "mae": null
+            },
+            "surprise_forecast_gap": {
+              "k": 10,
+              "ndcg_at_k": 0.06922922834528523,
+              "average_precision": 0.02664776794753864,
+              "precision_at_k": 0.1,
+              "recall_at_k": 0.023255813953488372,
+              "spearman": 0.6614889349146594,
+              "mae": null
+            },
+            "surprise_forecast_oof": {
+              "k": 10,
+              "ndcg_at_k": 0.06922922834528523,
+              "average_precision": 0.03135400300953735,
+              "precision_at_k": 0.1,
+              "recall_at_k": 0.023255813953488372,
+              "spearman": 0.7164186895534767,
+              "mae": 0.039573138413053946
+            }
+          }
+        },
+        "pairwise_spearman": {
+          "direct_actual__cascade_actual": 0.8396841626941225,
+          "direct_actual__surprise_actual": 0.26639811571512045,
+          "cascade_actual__surprise_actual": 0.18086937675323345
+        },
+        "top_observed": {
+          "direct_actual": [
+            {
+              "theorem": "ssltsepcd",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 5,
+              "direct_expected": 0.06571731254879937,
+              "cascade_actual": 28,
+              "cascade_discounted": 8.828125,
+              "surprise_actual": 1.7281113638784888
+            },
+            {
+              "theorem": "naddfn",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 4,
+              "direct_expected": 0.1076513900268271,
+              "cascade_actual": 36,
+              "cascade_discounted": 7.140625,
+              "surprise_actual": 1.5071960035550789
+            },
+            {
+              "theorem": "dmmptif",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 3,
+              "direct_expected": 0.12237600526904513,
+              "cascade_actual": 3,
+              "cascade_discounted": 3.0,
+              "surprise_actual": 1.2708464895990925
+            },
+            {
+              "theorem": "leftssno",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 3,
+              "direct_expected": 0.10819420541325457,
+              "cascade_actual": 28,
+              "cascade_discounted": 8.453125,
+              "surprise_actual": 1.2835625125100478
+            },
+            {
+              "theorem": "brcnvg",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.1627418811958893,
+              "cascade_actual": 5,
+              "cascade_discounted": 3.0,
+              "surprise_actual": 0.9478313819863373
+            },
+            {
+              "theorem": "breng",
+              "past_degree": 2,
+              "recent_uses": 2,
+              "direct_actual": 2,
+              "direct_expected": 0.19973387179690996,
+              "cascade_actual": 3,
+              "cascade_discounted": 2.5,
+              "surprise_actual": 0.9165125299721099
+            },
+            {
+              "theorem": "fldcrngd",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 2,
+              "direct_expected": 0.14326111810088765,
+              "cascade_actual": 2,
+              "cascade_discounted": 2.0,
+              "surprise_actual": 0.9647274801640602
+            },
+            {
+              "theorem": "naddcom",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.05351101417556537,
+              "cascade_actual": 34,
+              "cascade_discounted": 7.25,
+              "surprise_actual": 1.0464838796191118
+            },
+            {
+              "theorem": "naddel2",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.030900187523529396,
+              "cascade_actual": 28,
+              "cascade_discounted": 5.375,
+              "surprise_actual": 1.0681798996451894
+            },
+            {
+              "theorem": "naddid1",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.026365541591090582,
+              "cascade_actual": 29,
+              "cascade_discounted": 5.25,
+              "surprise_actual": 1.0725883270177046
+            }
+          ],
+          "cascade_actual": [
+            {
+              "theorem": "issetri",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.2975545141182772,
+              "cascade_actual": 44,
+              "cascade_discounted": 5.310546875,
+              "surprise_actual": -0.2604813499100155
+            },
+            {
+              "theorem": "naddcllem",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.05784063782339568,
+              "cascade_actual": 36,
+              "cascade_discounted": 6.34375,
+              "surprise_actual": -0.056229696215083655
+            },
+            {
+              "theorem": "naddfn",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 4,
+              "direct_expected": 0.1076513900268271,
+              "cascade_actual": 36,
+              "cascade_discounted": 7.140625,
+              "surprise_actual": 1.5071960035550789
+            },
+            {
+              "theorem": "on2ind",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.08065234911936005,
+              "cascade_actual": 36,
+              "cascade_discounted": 4.703125,
+              "surprise_actual": -0.0775648857476393
+            },
+            {
+              "theorem": "on2recsfn",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.07289798977869304,
+              "cascade_actual": 36,
+              "cascade_discounted": 3.5703125,
+              "surprise_actual": -0.07036338902537831
+            },
+            {
+              "theorem": "on2recsov",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.06109250306216932,
+              "cascade_actual": 36,
+              "cascade_discounted": 3.171875,
+              "surprise_actual": -0.05929904062145368
+            },
+            {
+              "theorem": "naddov",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 1,
+              "direct_expected": 0.07814177004390782,
+              "cascade_actual": 35,
+              "cascade_discounted": 4.40625,
+              "surprise_actual": 0.617908204619998
+            },
+            {
+              "theorem": "naddcom",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.05351101417556537,
+              "cascade_actual": 34,
+              "cascade_discounted": 7.25,
+              "surprise_actual": 1.0464838796191118
+            },
+            {
+              "theorem": "naddel1",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 1,
+              "direct_expected": 0.067733848891235,
+              "cascade_actual": 34,
+              "cascade_discounted": 6.0625,
+              "surprise_actual": 0.627608676236727
+            },
+            {
+              "theorem": "naddelim",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.05099678679680655,
+              "cascade_actual": 34,
+              "cascade_discounted": 3.03125,
+              "surprise_actual": -0.04973903460831998
+            }
+          ],
+          "surprise_actual": [
+            {
+              "theorem": "ssltsepcd",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 5,
+              "direct_expected": 0.06571731254879937,
+              "cascade_actual": 28,
+              "cascade_discounted": 8.828125,
+              "surprise_actual": 1.7281113638784888
+            },
+            {
+              "theorem": "naddfn",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 4,
+              "direct_expected": 0.1076513900268271,
+              "cascade_actual": 36,
+              "cascade_discounted": 7.140625,
+              "surprise_actual": 1.5071960035550789
+            },
+            {
+              "theorem": "leftssno",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 3,
+              "direct_expected": 0.10819420541325457,
+              "cascade_actual": 28,
+              "cascade_discounted": 8.453125,
+              "surprise_actual": 1.2835625125100478
+            },
+            {
+              "theorem": "dmmptif",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 3,
+              "direct_expected": 0.12237600526904513,
+              "cascade_actual": 3,
+              "cascade_discounted": 3.0,
+              "surprise_actual": 1.2708464895990925
+            },
+            {
+              "theorem": "naddid1",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.026365541591090582,
+              "cascade_actual": 29,
+              "cascade_discounted": 5.25,
+              "surprise_actual": 1.0725883270177046
+            },
+            {
+              "theorem": "naddel2",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.030900187523529396,
+              "cascade_actual": 28,
+              "cascade_discounted": 5.375,
+              "surprise_actual": 1.0681798996451894
+            },
+            {
+              "theorem": "naddss2",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.030900187523529396,
+              "cascade_actual": 34,
+              "cascade_discounted": 5.5,
+              "surprise_actual": 1.0681798996451894
+            },
+            {
+              "theorem": "naddcom",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.05351101417556537,
+              "cascade_actual": 34,
+              "cascade_discounted": 7.25,
+              "surprise_actual": 1.0464838796191118
+            },
+            {
+              "theorem": "sdomtr",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.07039709473173425,
+              "cascade_actual": 5,
+              "cascade_discounted": 3.25,
+              "surprise_actual": 1.0305825924693026
+            },
+            {
+              "theorem": "pimxrneun",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.08114616832818314,
+              "cascade_actual": 5,
+              "cascade_discounted": 3.25,
+              "surprise_actual": 1.0205905433071192
+            }
+          ]
+        }
+      }
+    },
+    {
+      "cutoff": "2025-01-28",
+      "horizon_end": "2025-02-27",
+      "new_theorem_count": 398,
+      "all": {
+        "n_candidates": 2805,
+        "distributions": {
+          "direct_actual": {
+            "n": 2805,
+            "positive": 543,
+            "zero": 2262,
+            "negative": 0,
+            "sum": 3924.0,
+            "mean": 1.3989304812834225,
+            "median": 0.0,
+            "max": 145.0,
+            "min": 0.0
+          },
+          "cascade_actual": {
+            "n": 2805,
+            "positive": 670,
+            "zero": 2135,
+            "negative": 0,
+            "sum": 45577.0,
+            "mean": 16.24848484848485,
+            "median": 0.0,
+            "max": 380.0,
+            "min": 0.0
+          },
+          "surprise_actual": {
+            "n": 2805,
+            "positive": 511,
+            "zero": 0,
+            "negative": 2294,
+            "sum": 231.0156505825043,
+            "mean": 0.08235852070677514,
+            "median": -0.04688631271258978,
+            "max": 2.316364540340631,
+            "min": -1.8721333674760454
+          },
+          "cascade_discounted": {
+            "n": 2805,
+            "positive": 670,
+            "zero": 2135,
+            "negative": 0,
+            "sum": 12002.3154296875,
+            "mean": 4.278900331439394,
+            "median": 0.0,
+            "max": 231.4921875,
+            "min": 0.0
+          },
+          "direct_expected": {
+            "n": 2805,
+            "positive": 2805,
+            "zero": 0,
+            "negative": 0,
+            "sum": 1225.760947024104,
+            "mean": 0.43699142496403,
+            "median": 0.062033988147139445,
+            "max": 20.89140999326906,
+            "min": 0.01944451709707254
+          }
+        },
+        "metrics": {
+          "direct_actual": {
+            "past_degree": {
+              "k": 10,
+              "ndcg_at_k": 0.9936459580343456,
+              "average_precision": 0.8258679807317597,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.01841620626151013,
+              "spearman": 0.6527022451947294,
+              "mae": null
+            },
+            "recent_uses": {
+              "k": 10,
+              "ndcg_at_k": 0.9373111223938546,
+              "average_precision": 0.6824322882446333,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.01841620626151013,
+              "spearman": 0.6564033464499132,
+              "mae": 0.8959001782531194
+            },
+            "direct_expected": {
+              "k": 10,
+              "ndcg_at_k": 0.9184938451615645,
+              "average_precision": 0.8500466047095118,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.01841620626151013,
+              "spearman": 0.6170093652099689,
+              "mae": 1.1645088610868926
+            },
+            "direct_rf": {
+              "k": 10,
+              "ndcg_at_k": 0.9521655452657485,
+              "average_precision": 0.8403156306341081,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.01841620626151013,
+              "spearman": 0.6151335637867987,
+              "mae": 1.026042561586199
+            }
+          },
+          "cascade_actual": {
+            "past_degree": {
+              "k": 10,
+              "ndcg_at_k": 0.831411827843227,
+              "average_precision": 0.862436751553105,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.014925373134328358,
+              "spearman": 0.7130297621444418,
+              "mae": null
+            },
+            "recent_uses": {
+              "k": 10,
+              "ndcg_at_k": 0.846802911766162,
+              "average_precision": 0.7106122377418075,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.014925373134328358,
+              "spearman": 0.7064870106807856,
+              "mae": null
+            },
+            "past_descendants": {
+              "k": 10,
+              "ndcg_at_k": 0.9974884002051063,
+              "average_precision": 0.8995537909140495,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.014925373134328358,
+              "spearman": 0.732531490716555,
+              "mae": null
+            },
+            "direct_expected": {
+              "k": 10,
+              "ndcg_at_k": 0.8986194158108018,
+              "average_precision": 0.9100419225983307,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.014925373134328358,
+              "spearman": 0.6856732026611372,
+              "mae": null
+            },
+            "cascade_rf": {
+              "k": 10,
+              "ndcg_at_k": 0.973479552557941,
+              "average_precision": 0.88522647104751,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.014925373134328358,
+              "spearman": 0.6879791520631255,
+              "mae": 14.328169288050141
+            }
+          },
+          "surprise_actual": {
+            "surprise_recent_gap": {
+              "k": 10,
+              "ndcg_at_k": 0.5512311077439896,
+              "average_precision": 0.48900790404037164,
+              "precision_at_k": 0.7,
+              "recall_at_k": 0.0136986301369863,
+              "spearman": 0.38794025692130935,
+              "mae": null
+            },
+            "surprise_forecast_gap": {
+              "k": 10,
+              "ndcg_at_k": 0.7140643950963884,
+              "average_precision": 0.3709953112636499,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.019569471624266144,
+              "spearman": 0.3349702149395387,
+              "mae": null
+            },
+            "surprise_forecast_oof": {
+              "k": 10,
+              "ndcg_at_k": 0.08412802121818562,
+              "average_precision": 0.10821566301220492,
+              "precision_at_k": 0.3,
+              "recall_at_k": 0.005870841487279843,
+              "spearman": 0.13213624751135214,
+              "mae": 0.27225628845504574
+            }
+          }
+        },
+        "pairwise_spearman": {
+          "direct_actual__cascade_actual": 0.8780089854751919,
+          "direct_actual__surprise_actual": 0.6368856078431409,
+          "cascade_actual__surprise_actual": 0.4242902482187326
+        },
+        "top_observed": {
+          "direct_actual": [
+            {
+              "theorem": "syl",
+              "past_degree": 737,
+              "recent_uses": 92,
+              "direct_actual": 145,
+              "direct_expected": 20.89140999326906,
+              "cascade_actual": 375,
+              "cascade_discounted": 231.4921875,
+              "surprise_actual": 1.8975122995815
+            },
+            {
+              "theorem": "syl2anc",
+              "past_degree": 384,
+              "recent_uses": 40,
+              "direct_actual": 95,
+              "direct_expected": 12.063293042084844,
+              "cascade_actual": 285,
+              "cascade_discounted": 165.828125,
+              "surprise_actual": 1.9945419522298886
+            },
+            {
+              "theorem": "adantr",
+              "past_degree": 478,
+              "recent_uses": 58,
+              "direct_actual": 93,
+              "direct_expected": 16.167462025763264,
+              "cascade_actual": 302,
+              "cascade_discounted": 161.849609375,
+              "surprise_actual": 1.7002789327438386
+            },
+            {
+              "theorem": "a1i",
+              "past_degree": 412,
+              "recent_uses": 48,
+              "direct_actual": 80,
+              "direct_expected": 18.726620559238626,
+              "cascade_actual": 380,
+              "cascade_discounted": 184.421875,
+              "surprise_actual": 1.4124801336859196
+            },
+            {
+              "theorem": "eqid",
+              "past_degree": 459,
+              "recent_uses": 44,
+              "direct_actual": 76,
+              "direct_expected": 17.958957273655983,
+              "cascade_actual": 297,
+              "cascade_discounted": 114.8359375,
+              "surprise_actual": 1.4015289226543408
+            },
+            {
+              "theorem": "simpr",
+              "past_degree": 311,
+              "recent_uses": 44,
+              "direct_actual": 63,
+              "direct_expected": 10.525359156680429,
+              "cascade_actual": 203,
+              "cascade_discounted": 102.640625,
+              "surprise_actual": 1.7143333316930724
+            },
+            {
+              "theorem": "adantl",
+              "past_degree": 324,
+              "recent_uses": 38,
+              "direct_actual": 60,
+              "direct_expected": 14.289408362685203,
+              "cascade_actual": 267,
+              "cascade_discounted": 129.79296875,
+              "surprise_actual": 1.383713539376985
+            },
+            {
+              "theorem": "eqtrd",
+              "past_degree": 255,
+              "recent_uses": 23,
+              "direct_actual": 60,
+              "direct_expected": 9.190587630551509,
+              "cascade_actual": 234,
+              "cascade_discounted": 106.25,
+              "surprise_actual": 1.7894093512263516
+            },
+            {
+              "theorem": "syl3anc",
+              "past_degree": 229,
+              "recent_uses": 21,
+              "direct_actual": 60,
+              "direct_expected": 9.636855498295851,
+              "cascade_actual": 150,
+              "cascade_discounted": 92.046875,
+              "surprise_actual": 1.746548959813596
+            },
+            {
+              "theorem": "ex",
+              "past_degree": 236,
+              "recent_uses": 34,
+              "direct_actual": 50,
+              "direct_expected": 11.338663939302059,
+              "cascade_actual": 318,
+              "cascade_discounted": 140.7578125,
+              "surprise_actual": 1.4190878908298465
+            }
+          ],
+          "cascade_actual": [
+            {
+              "theorem": "a1i",
+              "past_degree": 412,
+              "recent_uses": 48,
+              "direct_actual": 80,
+              "direct_expected": 18.726620559238626,
+              "cascade_actual": 380,
+              "cascade_discounted": 184.421875,
+              "surprise_actual": 1.4124801336859196
+            },
+            {
+              "theorem": "mpd",
+              "past_degree": 132,
+              "recent_uses": 15,
+              "direct_actual": 18,
+              "direct_expected": 10.106042675437804,
+              "cascade_actual": 377,
+              "cascade_discounted": 142.765625,
+              "surprise_actual": 0.5369496337974287
+            },
+            {
+              "theorem": "syl",
+              "past_degree": 737,
+              "recent_uses": 92,
+              "direct_actual": 145,
+              "direct_expected": 20.89140999326906,
+              "cascade_actual": 375,
+              "cascade_discounted": 231.4921875,
+              "surprise_actual": 1.8975122995815
+            },
+            {
+              "theorem": "biimpi",
+              "past_degree": 82,
+              "recent_uses": 9,
+              "direct_actual": 8,
+              "direct_expected": 5.199269954928959,
+              "cascade_actual": 369,
+              "cascade_discounted": 93.390625,
+              "surprise_actual": 0.37279304142316216
+            },
+            {
+              "theorem": "bicomi",
+              "past_degree": 31,
+              "recent_uses": 6,
+              "direct_actual": 3,
+              "direct_expected": 4.519544593881045,
+              "cascade_actual": 363,
+              "cascade_discounted": 57.71484375,
+              "surprise_actual": -0.32200099465720333
+            },
+            {
+              "theorem": "biimpri",
+              "past_degree": 26,
+              "recent_uses": 2,
+              "direct_actual": 6,
+              "direct_expected": 2.177557868505195,
+              "cascade_actual": 359,
+              "cascade_discounted": 65.84033203125,
+              "surprise_actual": 0.7897972131789546
+            },
+            {
+              "theorem": "id",
+              "past_degree": 143,
+              "recent_uses": 14,
+              "direct_actual": 23,
+              "direct_expected": 8.077198037517931,
+              "cascade_actual": 340,
+              "cascade_discounted": 127.9375,
+              "surprise_actual": 0.9722882715336945
+            },
+            {
+              "theorem": "a1d",
+              "past_degree": 31,
+              "recent_uses": 6,
+              "direct_actual": 4,
+              "direct_expected": 3.816751042894391,
+              "cascade_actual": 334,
+              "cascade_discounted": 93.953125,
+              "surprise_actual": 0.037338269141270475
+            },
+            {
+              "theorem": "impbii",
+              "past_degree": 52,
+              "recent_uses": 9,
+              "direct_actual": 0,
+              "direct_expected": 5.5021530952566975,
+              "cascade_actual": 322,
+              "cascade_discounted": 62.1796875,
+              "surprise_actual": -1.8721333674760454
+            },
+            {
+              "theorem": "ex",
+              "past_degree": 236,
+              "recent_uses": 34,
+              "direct_actual": 50,
+              "direct_expected": 11.338663939302059,
+              "cascade_actual": 318,
+              "cascade_discounted": 140.7578125,
+              "surprise_actual": 1.4190878908298465
+            }
+          ],
+          "surprise_actual": [
+            {
+              "theorem": "naddcl",
+              "past_degree": 8,
+              "recent_uses": 5,
+              "direct_actual": 14,
+              "direct_expected": 0.4794725820172143,
+              "cascade_actual": 63,
+              "cascade_discounted": 19.3515625,
+              "surprise_actual": 2.316364540340631
+            },
+            {
+              "theorem": "naddid1",
+              "past_degree": 2,
+              "recent_uses": 2,
+              "direct_actual": 9,
+              "direct_expected": 0.1359564584013478,
+              "cascade_actual": 57,
+              "cascade_discounted": 15.64453125,
+              "surprise_actual": 2.1751101023017094
+            },
+            {
+              "theorem": "naddel2",
+              "past_degree": 2,
+              "recent_uses": 2,
+              "direct_actual": 9,
+              "direct_expected": 0.15832191279025157,
+              "cascade_actual": 58,
+              "cascade_discounted": 15.01953125,
+              "surprise_actual": 2.1556127621556582
+            },
+            {
+              "theorem": "leftssno",
+              "past_degree": 5,
+              "recent_uses": 3,
+              "direct_actual": 11,
+              "direct_expected": 0.4408687416706266,
+              "cascade_actual": 64,
+              "cascade_discounted": 23.125,
+              "surprise_actual": 2.119660425281226
+            },
+            {
+              "theorem": "ovexd",
+              "past_degree": 19,
+              "recent_uses": 3,
+              "direct_actual": 13,
+              "direct_expected": 0.8237013144542237,
+              "cascade_actual": 18,
+              "cascade_discounted": 15.5,
+              "surprise_actual": 2.0381892044125594
+            },
+            {
+              "theorem": "eqeq12d",
+              "past_degree": 59,
+              "recent_uses": 5,
+              "direct_actual": 23,
+              "direct_expected": 2.134398084049258,
+              "cascade_actual": 113,
+              "cascade_discounted": 44.8515625,
+              "surprise_actual": 2.035616673405544
+            },
+            {
+              "theorem": "nfv",
+              "past_degree": 64,
+              "recent_uses": 3,
+              "direct_actual": 21,
+              "direct_expected": 1.936317803888185,
+              "cascade_actual": 61,
+              "cascade_discounted": 34.5,
+              "surprise_actual": 2.0138861046328618
+            },
+            {
+              "theorem": "syl2anc",
+              "past_degree": 384,
+              "recent_uses": 40,
+              "direct_actual": 95,
+              "direct_expected": 12.063293042084844,
+              "cascade_actual": 285,
+              "cascade_discounted": 165.828125,
+              "surprise_actual": 1.9945419522298886
+            },
+            {
+              "theorem": "naddword1",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 9,
+              "direct_expected": 0.3699218853318521,
+              "cascade_actual": 46,
+              "cascade_discounted": 10.39453125,
+              "surprise_actual": 1.9878313727855481
+            },
+            {
+              "theorem": "syl5ibrcom",
+              "past_degree": 35,
+              "recent_uses": 3,
+              "direct_actual": 14,
+              "direct_expected": 1.0645379108245872,
+              "cascade_actual": 66,
+              "cascade_discounted": 23.765625,
+              "surprise_actual": 1.9831437717276819
+            }
+          ]
+        }
+      },
+      "low_degree": {
+        "n_candidates": 2065,
+        "distributions": {
+          "direct_actual": {
+            "n": 2065,
+            "positive": 66,
+            "zero": 1999,
+            "negative": 0,
+            "sum": 123.0,
+            "mean": 0.059564164648910414,
+            "median": 0.0,
+            "max": 9.0,
+            "min": 0.0
+          },
+          "cascade_actual": {
+            "n": 2065,
+            "positive": 115,
+            "zero": 1950,
+            "negative": 0,
+            "sum": 2259.0,
+            "mean": 1.0939467312348667,
+            "median": 0.0,
+            "max": 85.0,
+            "min": 0.0
+          },
+          "surprise_actual": {
+            "n": 2065,
+            "positive": 66,
+            "zero": 0,
+            "negative": 1999,
+            "sum": -74.18352645279754,
+            "mean": -0.03592422588513198,
+            "median": -0.049016853520951115,
+            "max": 2.1751101023017094,
+            "min": -0.47736730007294376
+          },
+          "cascade_discounted": {
+            "n": 2065,
+            "positive": 115,
+            "zero": 1950,
+            "negative": 0,
+            "sum": 399.3642578125,
+            "mean": 0.1933967350181598,
+            "median": 0.0,
+            "max": 15.64453125,
+            "min": 0.0
+          },
+          "direct_expected": {
+            "n": 2065,
+            "positive": 2065,
+            "zero": 0,
+            "negative": 0,
+            "sum": 144.81186173764377,
+            "mean": 0.070126809558181,
+            "median": 0.0510697872087813,
+            "max": 0.7596606641286352,
+            "min": 0.01944451709707254
+          }
+        },
+        "metrics": {
+          "direct_actual": {
+            "past_degree": {
+              "k": 10,
+              "ndcg_at_k": 0.041592770951433454,
+              "average_precision": 0.06612247625211867,
+              "precision_at_k": 0.2,
+              "recall_at_k": 0.030303030303030304,
+              "spearman": 0.14558037144530922,
+              "mae": null
+            },
+            "recent_uses": {
+              "k": 10,
+              "ndcg_at_k": 0.12418004285312279,
+              "average_precision": 0.10596496203828958,
+              "precision_at_k": 0.1,
+              "recall_at_k": 0.015151515151515152,
+              "spearman": 0.2402865925967334,
+              "mae": 0.14188861985472154
+            },
+            "direct_expected": {
+              "k": 10,
+              "ndcg_at_k": 0.13124888144646957,
+              "average_precision": 0.17379858573284881,
+              "precision_at_k": 0.2,
+              "recall_at_k": 0.030303030303030304,
+              "spearman": 0.16486327089866853,
+              "mae": 0.11924197308261626
+            },
+            "direct_rf": {
+              "k": 10,
+              "ndcg_at_k": 0.0,
+              "average_precision": 0.10418172485363122,
+              "precision_at_k": 0.0,
+              "recall_at_k": 0.0,
+              "spearman": 0.16084448137183185,
+              "mae": 0.0758098991761361
+            }
+          },
+          "cascade_actual": {
+            "past_degree": {
+              "k": 10,
+              "ndcg_at_k": 0.09346036589173415,
+              "average_precision": 0.14189017091718284,
+              "precision_at_k": 0.4,
+              "recall_at_k": 0.034782608695652174,
+              "spearman": 0.2699131794923491,
+              "mae": null
+            },
+            "recent_uses": {
+              "k": 10,
+              "ndcg_at_k": 0.1625411725783593,
+              "average_precision": 0.23322107917871218,
+              "precision_at_k": 0.4,
+              "recall_at_k": 0.034782608695652174,
+              "spearman": 0.4129192501359257,
+              "mae": null
+            },
+            "past_descendants": {
+              "k": 10,
+              "ndcg_at_k": 0.8160913490104664,
+              "average_precision": 0.32169702065335015,
+              "precision_at_k": 0.7,
+              "recall_at_k": 0.06086956521739131,
+              "spearman": 0.3046609591532086,
+              "mae": null
+            },
+            "direct_expected": {
+              "k": 10,
+              "ndcg_at_k": 0.20275608432354317,
+              "average_precision": 0.4418895432410863,
+              "precision_at_k": 1.0,
+              "recall_at_k": 0.08695652173913043,
+              "spearman": 0.2754083963233934,
+              "mae": null
+            },
+            "cascade_rf": {
+              "k": 10,
+              "ndcg_at_k": 0.16293203591335031,
+              "average_precision": 0.4271542514159321,
+              "precision_at_k": 0.3,
+              "recall_at_k": 0.02608695652173913,
+              "spearman": 0.27617764622221175,
+              "mae": 1.093036242206833
+            }
+          },
+          "surprise_actual": {
+            "surprise_recent_gap": {
+              "k": 10,
+              "ndcg_at_k": 0.560252099719928,
+              "average_precision": 0.16439866629795052,
+              "precision_at_k": 0.5,
+              "recall_at_k": 0.07575757575757576,
+              "spearman": 0.5118994821250614,
+              "mae": null
+            },
+            "surprise_forecast_gap": {
+              "k": 10,
+              "ndcg_at_k": 0.0,
+              "average_precision": 0.029260164417609626,
+              "precision_at_k": 0.0,
+              "recall_at_k": 0.0,
+              "spearman": 0.646169795517676,
+              "mae": null
+            },
+            "surprise_forecast_oof": {
+              "k": 10,
+              "ndcg_at_k": 0.19196363474773512,
+              "average_precision": 0.06717053257243058,
+              "precision_at_k": 0.5,
+              "recall_at_k": 0.07575757575757576,
+              "spearman": 0.7175052882835836,
+              "mae": 0.05300286430428774
+            }
+          }
+        },
+        "pairwise_spearman": {
+          "direct_actual__cascade_actual": 0.7423436484974378,
+          "direct_actual__surprise_actual": 0.30470676947942604,
+          "cascade_actual__surprise_actual": 0.07955641918412795
+        },
+        "top_observed": {
+          "direct_actual": [
+            {
+              "theorem": "naddel2",
+              "past_degree": 2,
+              "recent_uses": 2,
+              "direct_actual": 9,
+              "direct_expected": 0.15832191279025157,
+              "cascade_actual": 58,
+              "cascade_discounted": 15.01953125,
+              "surprise_actual": 2.1556127621556582
+            },
+            {
+              "theorem": "naddid1",
+              "past_degree": 2,
+              "recent_uses": 2,
+              "direct_actual": 9,
+              "direct_expected": 0.1359564584013478,
+              "cascade_actual": 57,
+              "cascade_discounted": 15.64453125,
+              "surprise_actual": 2.1751101023017094
+            },
+            {
+              "theorem": "naddword1",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 9,
+              "direct_expected": 0.3699218853318521,
+              "cascade_actual": 46,
+              "cascade_discounted": 10.39453125,
+              "surprise_actual": 1.9878313727855481
+            },
+            {
+              "theorem": "oldssno",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 5,
+              "direct_expected": 0.03885714431943574,
+              "cascade_actual": 50,
+              "cascade_discounted": 11.109375,
+              "surprise_actual": 1.7536382600005929
+            },
+            {
+              "theorem": "ordsuci",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 4,
+              "direct_expected": 0.14085597876993636,
+              "cascade_actual": 7,
+              "cascade_discounted": 5.25,
+              "surprise_actual": 1.4776590732108437
+            },
+            {
+              "theorem": "adds32d",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 3,
+              "direct_expected": 0.11420768588264177,
+              "cascade_actual": 17,
+              "cascade_discounted": 8.625,
+              "surprise_actual": 1.2781508044214938
+            },
+            {
+              "theorem": "addscan2",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 3,
+              "direct_expected": 0.22823868976169742,
+              "cascade_actual": 26,
+              "cascade_discounted": 9.625,
+              "surprise_actual": 1.1807131775127673
+            },
+            {
+              "theorem": "ressply10g",
+              "past_degree": 2,
+              "recent_uses": 2,
+              "direct_actual": 3,
+              "direct_expected": 0.7596606641286352,
+              "cascade_actual": 5,
+              "cascade_discounted": 4.0,
+              "surprise_actual": 0.8211733751313682
+            },
+            {
+              "theorem": "ressply1evl",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 3,
+              "direct_expected": 0.43911276156749396,
+              "cascade_actual": 8,
+              "cascade_discounted": 5.0,
+              "surprise_actual": 1.0222675752232306
+            },
+            {
+              "theorem": "sltadd1",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 3,
+              "direct_expected": 0.3056493702580804,
+              "cascade_actual": 34,
+              "cascade_discounted": 10.96875,
+              "surprise_actual": 1.1195938423775904
+            }
+          ],
+          "cascade_actual": [
+            {
+              "theorem": "issetri",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.28689987945184997,
+              "cascade_actual": 85,
+              "cascade_discounted": 8.4375,
+              "surprise_actual": -0.2522361318441931
+            },
+            {
+              "theorem": "naddcllem",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.0678974882545099,
+              "cascade_actual": 66,
+              "cascade_discounted": 10.45703125,
+              "surprise_actual": -0.06569175115074784
+            },
+            {
+              "theorem": "naddov",
+              "past_degree": 2,
+              "recent_uses": 1,
+              "direct_actual": 0,
+              "direct_expected": 0.16379560321266073,
+              "cascade_actual": 66,
+              "cascade_discounted": 6.7861328125,
+              "surprise_actual": -0.15168673527545162
+            },
+            {
+              "theorem": "on2ind",
+              "past_degree": 2,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.09361795325437552,
+              "cascade_actual": 66,
+              "cascade_discounted": 11.197265625,
+              "surprise_actual": 1.0091208657198314
+            },
+            {
+              "theorem": "on2recsfn",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.08375913532444017,
+              "cascade_actual": 66,
+              "cascade_discounted": 3.8798828125,
+              "surprise_actual": -0.08043567844219969
+            },
+            {
+              "theorem": "on2recsov",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 0,
+              "direct_expected": 0.07091368271744568,
+              "cascade_actual": 66,
+              "cascade_discounted": 5.228515625,
+              "surprise_actual": -0.06851219318259263
+            },
+            {
+              "theorem": "naddssim",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 1,
+              "direct_expected": 0.05867418450243933,
+              "cascade_actual": 63,
+              "cascade_discounted": 8.369140625,
+              "surprise_actual": 0.6361298246381154
+            },
+            {
+              "theorem": "naddelim",
+              "past_degree": 1,
+              "recent_uses": 0,
+              "direct_actual": 1,
+              "direct_expected": 0.06791888911161466,
+              "cascade_actual": 61,
+              "cascade_discounted": 8.462890625,
+              "surprise_actual": 0.627435389430731
+            },
+            {
+              "theorem": "naddel2",
+              "past_degree": 2,
+              "recent_uses": 2,
+              "direct_actual": 9,
+              "direct_expected": 0.15832191279025157,
+              "cascade_actual": 58,
+              "cascade_discounted": 15.01953125,
+              "surprise_actual": 2.1556127621556582
+            },
+            {
+              "theorem": "onunel",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 1,
+              "direct_expected": 0.10243753284704328,
+              "cascade_actual": 58,
+              "cascade_discounted": 5.390625,
+              "surprise_actual": 0.5956235133754613
+            }
+          ],
+          "surprise_actual": [
+            {
+              "theorem": "naddid1",
+              "past_degree": 2,
+              "recent_uses": 2,
+              "direct_actual": 9,
+              "direct_expected": 0.1359564584013478,
+              "cascade_actual": 57,
+              "cascade_discounted": 15.64453125,
+              "surprise_actual": 2.1751101023017094
+            },
+            {
+              "theorem": "naddel2",
+              "past_degree": 2,
+              "recent_uses": 2,
+              "direct_actual": 9,
+              "direct_expected": 0.15832191279025157,
+              "cascade_actual": 58,
+              "cascade_discounted": 15.01953125,
+              "surprise_actual": 2.1556127621556582
+            },
+            {
+              "theorem": "naddword1",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 9,
+              "direct_expected": 0.3699218853318521,
+              "cascade_actual": 46,
+              "cascade_discounted": 10.39453125,
+              "surprise_actual": 1.9878313727855481
+            },
+            {
+              "theorem": "oldssno",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 5,
+              "direct_expected": 0.03885714431943574,
+              "cascade_actual": 50,
+              "cascade_discounted": 11.109375,
+              "surprise_actual": 1.7536382600005929
+            },
+            {
+              "theorem": "ordsuci",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 4,
+              "direct_expected": 0.14085597876993636,
+              "cascade_actual": 7,
+              "cascade_discounted": 5.25,
+              "surprise_actual": 1.4776590732108437
+            },
+            {
+              "theorem": "adds32d",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 3,
+              "direct_expected": 0.11420768588264177,
+              "cascade_actual": 17,
+              "cascade_discounted": 8.625,
+              "surprise_actual": 1.2781508044214938
+            },
+            {
+              "theorem": "addscan2",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 3,
+              "direct_expected": 0.22823868976169742,
+              "cascade_actual": 26,
+              "cascade_discounted": 9.625,
+              "surprise_actual": 1.1807131775127673
+            },
+            {
+              "theorem": "sltadd1",
+              "past_degree": 1,
+              "recent_uses": 1,
+              "direct_actual": 3,
+              "direct_expected": 0.3056493702580804,
+              "cascade_actual": 34,
+              "cascade_discounted": 10.96875,
+              "surprise_actual": 1.1195938423775904
+            },
+            {
+              "theorem": "cofcutrtime",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.023412035902600093,
+              "cascade_actual": 2,
+              "cascade_discounted": 2.0,
+              "surprise_actual": 1.0754701106462425
+            },
+            {
+              "theorem": "odi",
+              "past_degree": 0,
+              "recent_uses": 0,
+              "direct_actual": 2,
+              "direct_expected": 0.03311170569555376,
+              "cascade_actual": 2,
+              "cascade_discounted": 2.0,
+              "surprise_actual": 1.066036967208033
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
