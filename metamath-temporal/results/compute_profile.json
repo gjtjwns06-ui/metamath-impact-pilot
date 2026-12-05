@@ -1,0 +1,77 @@
+{
+  "first_year": 2015,
+  "last_year": 2025,
+  "max_horizon": 3,
+  "panel_rows": 934704,
+  "elapsed_seconds": 43.616,
+  "numba_version": "0.68.1",
+  "memory_note": "Windows process peak working set; sampled resident set on other platforms",
+  "per_snapshot": [
+    {
+      "year": 2015,
+      "features_seconds": 0.926,
+      "label_and_write_seconds": 0.0,
+      "working_set_bytes": 322707456
+    },
+    {
+      "year": 2016,
+      "features_seconds": 0.504,
+      "label_and_write_seconds": 0.376,
+      "working_set_bytes": 371892224
+    },
+    {
+      "year": 2017,
+      "features_seconds": 0.595,
+      "label_and_write_seconds": 1.59,
+      "working_set_bytes": 401141760
+    },
+    {
+      "year": 2018,
+      "features_seconds": 1.371,
+      "label_and_write_seconds": 2.853,
+      "working_set_bytes": 455032832
+    },
+    {
+      "year": 2019,
+      "features_seconds": 1.695,
+      "label_and_write_seconds": 2.865,
+      "working_set_bytes": 499654656
+    },
+    {
+      "year": 2020,
+      "features_seconds": 1.637,
+      "label_and_write_seconds": 3.656,
+      "working_set_bytes": 549937152
+    },
+    {
+      "year": 2021,
+      "features_seconds": 1.916,
+      "label_and_write_seconds": 3.856,
+      "working_set_bytes": 592449536
+    },
+    {
+      "year": 2022,
+      "features_seconds": 1.982,
+      "label_and_write_seconds": 3.443,
+      "working_set_bytes": 629288960
+    },
+    {
+      "year": 2023,
+      "features_seconds": 2.137,
+      "label_and_write_seconds": 2.293,
+      "working_set_bytes": 652021760
+    },
+    {
+      "year": 2024,
+      "features_seconds": 1.961,
+      "label_and_write_seconds": 2.049,
+      "working_set_bytes": 698871808
+    },
+    {
+      "year": 2025,
+      "features_seconds": 2.56,
+      "label_and_write_seconds": 3.326,
+      "working_set_bytes": 753487872
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "source": "https://networks.skewed.de/net/metamath_setmm",
+  "upstream": "https://github.com/metamath/set.mm",
+  "publisher_snapshot_pin_source": "https://git.skewed.de/count0/netzschleuder/-/blob/master/entries/metamath_setmm/__init__.py",
+  "upstream_license": "CC0",
+  "years": [
+    2023,
+    2024,
+    2025
+  ],
+  "edge_direction": "prerequisite -> theorem using it",
+  "edge_semantics": "binary direct proof dependency from that year's published snapshot",
+  "node_index": "dense zero-based annual index from the archive; not a cross-year key",
+  "theorem_id": "chronological stable integer for all assertion kinds; use kind=theorem for eligibility",
+  "contributed": "archive contribution annotation in UTC Unix seconds; -1 missing; distinct from first_year",
+  "left_censoring": "first observed in the first available snapshot of this run, 2023",
+  "identity_method": "Retain active names, reuse a historical name's last unoccupied identity on reappearance, and map one-to-one renames supported by upstream first-parent commit subjects and exact kind and assertion text at both endpoints.",
+  "identity_limitations": "Annual snapshots lack essential and distinct-variable constraints in statement text. Text equality is never used alone for a rename. Ambiguous renames, transformations, chains and undocumented renames can remain unresolved. Same-name semantic reuse may be labeled as a statement or kind change. Intra-year appearances between endpoints are unobserved.",
+  "snapshots": [
+    {
+      "year": 2023,
+      "source_commit": "f81542d33adb25c56983a1325e060abe0e334156",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2023.csv.zip",
+      "archive_sha256": "bf560f701537a50fdae4bcff55fe728a27fde13e4c86ed1cef46162c8ef76b06",
+      "archive_bytes": 5198229,
+      "assertions": 44507,
+      "archived_edge_rows": 1312934,
+      "binary_edges": 1312934,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 118,
+        "definition": 1337,
+        "syntax": 1345,
+        "theorem": 41707
+      },
+      "nonunit_reference_rows": 498520,
+      "missing_contributed": 1329,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "identity_events": {}
+    },
+    {
+      "year": 2024,
+      "source_commit": "f9d5a5229a02952910ce0a13e5e53906e671669b",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2024.csv.zip",
+      "archive_sha256": "00cde91a9095a035b4a7e2855a169d5e8daeeaa37abfc3e1f2718855d833844a",
+      "archive_bytes": 5455479,
+      "assertions": 46567,
+      "archived_edge_rows": 1375967,
+      "binary_edges": 1375967,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 118,
+        "definition": 1359,
+        "syntax": 1367,
+        "theorem": 43723
+      },
+      "nonunit_reference_rows": 522759,
+      "missing_contributed": 1351,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 44,
+      "identity_events": {
+        "new": 2525,
+        "rename": 32,
+        "retired": 465,
+        "statement_changed": 156
+      }
+    },
+    {
+      "year": 2025,
+      "source_commit": "cad4c6b1069b00ff7742b1bdc52314643ff3519e",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2025.csv.zip",
+      "archive_sha256": "baeb45662848a60b9033e34e9795d9eb55ed365b7c517005c582a9cd42a778b0",
+      "archive_bytes": 5876421,
+      "assertions": 49765,
+      "archived_edge_rows": 1484326,
+      "binary_edges": 1484326,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 125,
+        "definition": 1413,
+        "syntax": 1421,
+        "theorem": 46806
+      },
+      "nonunit_reference_rows": 567698,
+      "missing_contributed": 1403,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 39,
+      "identity_events": {
+        "new": 3929,
+        "reappeared": 6,
+        "rename": 9,
+        "retired": 737,
+        "statement_changed": 177
+      }
+    }
+  ]
+}

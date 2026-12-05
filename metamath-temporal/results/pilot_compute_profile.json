@@ -1,0 +1,29 @@
+{
+  "first_year": 2023,
+  "last_year": 2025,
+  "max_horizon": 1,
+  "panel_rows": 85430,
+  "elapsed_seconds": 10.169,
+  "numba_version": "0.68.1",
+  "memory_note": "Windows process peak working set; sampled resident set on other platforms",
+  "per_snapshot": [
+    {
+      "year": 2023,
+      "features_seconds": 1.52,
+      "label_and_write_seconds": 0.0,
+      "working_set_bytes": 452186112
+    },
+    {
+      "year": 2024,
+      "features_seconds": 1.535,
+      "label_and_write_seconds": 2.864,
+      "working_set_bytes": 513224704
+    },
+    {
+      "year": 2025,
+      "features_seconds": 2.656,
+      "label_and_write_seconds": 1.566,
+      "working_set_bytes": 614318080
+    }
+  ]
+}

@@ -1,0 +1,439 @@
+{
+  "model": "PoissonRegressor with log link",
+  "params": {
+    "alpha": 0.1,
+    "max_iter": 200,
+    "tol": 1e-06
+  },
+  "features": [
+    "degree",
+    "degree_growth_1",
+    "degree_growth_2",
+    "degree_growth_1_missing",
+    "degree_growth_2_missing",
+    "age",
+    "age_missing",
+    "left_censored",
+    "chapter",
+    "section"
+  ],
+  "rule": "Same horizon only, earlier origins with endpoint_year <= prediction origin",
+  "fallback": "No completed prior origin leaves expectation and Surprise unavailable",
+  "fits": [
+    {
+      "year": 2015,
+      "horizon": 1,
+      "label_rows": 27164,
+      "training_rows": 0,
+      "training_origins": [],
+      "training_latest_endpoint": null,
+      "status": "missing_no_completed_origin"
+    },
+    {
+      "year": 2016,
+      "horizon": 1,
+      "label_rows": 28216,
+      "training_rows": 27164,
+      "training_origins": [
+        2015
+      ],
+      "training_latest_endpoint": 2016,
+      "status": "fitted",
+      "iterations": 50,
+      "mean_expected": 1.3075492934950776,
+      "mean_actual": 1.9731003685852
+    },
+    {
+      "year": 2017,
+      "horizon": 1,
+      "label_rows": 29883,
+      "training_rows": 55380,
+      "training_origins": [
+        2015,
+        2016
+      ],
+      "training_latest_endpoint": 2017,
+      "status": "fitted",
+      "iterations": 76,
+      "mean_expected": 2.0617144538596186,
+      "mean_actual": 1.6158350901850551
+    },
+    {
+      "year": 2018,
+      "horizon": 1,
+      "label_rows": 31848,
+      "training_rows": 85263,
+      "training_origins": [
+        2015,
+        2016,
+        2017
+      ],
+      "training_latest_endpoint": 2018,
+      "status": "fitted",
+      "iterations": 103,
+      "mean_expected": 1.6922027253949858,
+      "mean_actual": 1.9247990454659634
+    },
+    {
+      "year": 2019,
+      "horizon": 1,
+      "label_rows": 34286,
+      "training_rows": 117111,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "training_latest_endpoint": 2019,
+      "status": "fitted",
+      "iterations": 82,
+      "mean_expected": 1.9513957328839782,
+      "mean_actual": 2.480487662602812
+    },
+    {
+      "year": 2020,
+      "horizon": 1,
+      "label_rows": 37759,
+      "training_rows": 151397,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "training_latest_endpoint": 2020,
+      "status": "fitted",
+      "iterations": 108,
+      "mean_expected": 2.269758744244357,
+      "mean_actual": 1.592785825895813
+    },
+    {
+      "year": 2021,
+      "horizon": 1,
+      "label_rows": 39477,
+      "training_rows": 189156,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "training_latest_endpoint": 2021,
+      "status": "fitted",
+      "iterations": 94,
+      "mean_expected": 1.9532970530038236,
+      "mean_actual": 0.547559338348912
+    },
+    {
+      "year": 2022,
+      "horizon": 1,
+      "label_rows": 40556,
+      "training_rows": 228633,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "training_latest_endpoint": 2022,
+      "status": "fitted",
+      "iterations": 90,
+      "mean_expected": 1.3957067285763454,
+      "mean_actual": 0.7084278528454483
+    },
+    {
+      "year": 2023,
+      "horizon": 1,
+      "label_rows": 41707,
+      "training_rows": 269189,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "training_latest_endpoint": 2023,
+      "status": "fitted",
+      "iterations": 88,
+      "mean_expected": 1.1995588864985962,
+      "mean_actual": 0.9378042055290479
+    },
+    {
+      "year": 2024,
+      "horizon": 1,
+      "label_rows": 43723,
+      "training_rows": 310896,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "training_latest_endpoint": 2024,
+      "status": "fitted",
+      "iterations": 71,
+      "mean_expected": 1.3381651001024863,
+      "mean_actual": 1.5263133819728747
+    },
+    {
+      "year": 2015,
+      "horizon": 2,
+      "label_rows": 27164,
+      "training_rows": 0,
+      "training_origins": [],
+      "training_latest_endpoint": null,
+      "status": "missing_no_completed_origin"
+    },
+    {
+      "year": 2016,
+      "horizon": 2,
+      "label_rows": 28216,
+      "training_rows": 0,
+      "training_origins": [],
+      "training_latest_endpoint": null,
+      "status": "missing_no_completed_origin"
+    },
+    {
+      "year": 2017,
+      "horizon": 2,
+      "label_rows": 29883,
+      "training_rows": 27164,
+      "training_origins": [
+        2015
+      ],
+      "training_latest_endpoint": 2017,
+      "status": "fitted",
+      "iterations": 77,
+      "mean_expected": 3.1256819976135066,
+      "mean_actual": 3.539370210487568
+    },
+    {
+      "year": 2018,
+      "horizon": 2,
+      "label_rows": 31848,
+      "training_rows": 55380,
+      "training_origins": [
+        2015,
+        2016
+      ],
+      "training_latest_endpoint": 2018,
+      "status": "fitted",
+      "iterations": 106,
+      "mean_expected": 3.611322753656013,
+      "mean_actual": 4.216245918111027
+    },
+    {
+      "year": 2019,
+      "horizon": 2,
+      "label_rows": 34286,
+      "training_rows": 85263,
+      "training_origins": [
+        2015,
+        2016,
+        2017
+      ],
+      "training_latest_endpoint": 2019,
+      "status": "fitted",
+      "iterations": 136,
+      "mean_expected": 3.846364172060758,
+      "mean_actual": 3.791780901825818
+    },
+    {
+      "year": 2020,
+      "horizon": 2,
+      "label_rows": 37759,
+      "training_rows": 117111,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "training_latest_endpoint": 2020,
+      "status": "fitted",
+      "iterations": 133,
+      "mean_expected": 4.4554344149147855,
+      "mean_actual": 1.9790248682433327
+    },
+    {
+      "year": 2021,
+      "horizon": 2,
+      "label_rows": 39477,
+      "training_rows": 151397,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "training_latest_endpoint": 2021,
+      "status": "fitted",
+      "iterations": 143,
+      "mean_expected": 4.133033459385568,
+      "mean_actual": 1.0544874230564631
+    },
+    {
+      "year": 2022,
+      "horizon": 2,
+      "label_rows": 40556,
+      "training_rows": 189156,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020
+      ],
+      "training_latest_endpoint": 2022,
+      "status": "fitted",
+      "iterations": 128,
+      "mean_expected": 3.15772511508988,
+      "mean_actual": 1.6139412170825524
+    },
+    {
+      "year": 2023,
+      "horizon": 2,
+      "label_rows": 41707,
+      "training_rows": 228633,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021
+      ],
+      "training_latest_endpoint": 2023,
+      "status": "fitted",
+      "iterations": 125,
+      "mean_expected": 2.483402727220695,
+      "mean_actual": 2.3004052077588892
+    },
+    {
+      "year": 2015,
+      "horizon": 3,
+      "label_rows": 27164,
+      "training_rows": 0,
+      "training_origins": [],
+      "training_latest_endpoint": null,
+      "status": "missing_no_completed_origin"
+    },
+    {
+      "year": 2016,
+      "horizon": 3,
+      "label_rows": 28216,
+      "training_rows": 0,
+      "training_origins": [],
+      "training_latest_endpoint": null,
+      "status": "missing_no_completed_origin"
+    },
+    {
+      "year": 2017,
+      "horizon": 3,
+      "label_rows": 29883,
+      "training_rows": 0,
+      "training_origins": [],
+      "training_latest_endpoint": null,
+      "status": "missing_no_completed_origin"
+    },
+    {
+      "year": 2018,
+      "horizon": 3,
+      "label_rows": 31848,
+      "training_rows": 27164,
+      "training_origins": [
+        2015
+      ],
+      "training_latest_endpoint": 2018,
+      "status": "fitted",
+      "iterations": 100,
+      "mean_expected": 4.542389384229488,
+      "mean_actual": 5.585876664154735
+    },
+    {
+      "year": 2019,
+      "horizon": 3,
+      "label_rows": 34286,
+      "training_rows": 55380,
+      "training_origins": [
+        2015,
+        2016
+      ],
+      "training_latest_endpoint": 2019,
+      "status": "fitted",
+      "iterations": 147,
+      "mean_expected": 6.023952632638184,
+      "mean_actual": 4.168552762060316
+    },
+    {
+      "year": 2020,
+      "horizon": 3,
+      "label_rows": 37759,
+      "training_rows": 85263,
+      "training_origins": [
+        2015,
+        2016,
+        2017
+      ],
+      "training_latest_endpoint": 2020,
+      "status": "fitted",
+      "iterations": 179,
+      "mean_expected": 6.548039861997897,
+      "mean_actual": 2.483116607961016
+    },
+    {
+      "year": 2021,
+      "horizon": 3,
+      "label_rows": 39477,
+      "training_rows": 117111,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018
+      ],
+      "training_latest_endpoint": 2021,
+      "status": "fitted",
+      "iterations": 151,
+      "mean_expected": 6.201464257671447,
+      "mean_actual": 1.974035514350128
+    },
+    {
+      "year": 2022,
+      "horizon": 3,
+      "label_rows": 40556,
+      "training_rows": 151397,
+      "training_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019
+      ],
+      "training_latest_endpoint": 2022,
+      "status": "fitted",
+      "iterations": 156,
+      "mean_expected": 4.975459712417854,
+      "mean_actual": 2.9917891310780154
+    }
+  ]
+}

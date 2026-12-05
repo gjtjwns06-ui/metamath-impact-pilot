@@ -1,0 +1,81 @@
+{
+  "input": "data/importance.parquet",
+  "fit_rule": "H1 only; origin < test origin and endpoint_year <= test origin",
+  "training_dispersion": "max(0, sum((y - train_Poisson_mean)^2 - y) / sum(train_Poisson_mean^2))",
+  "nb2_variance": "mean + dispersion * mean^2",
+  "nb2_fit": {
+    "link": "log",
+    "optimizer": "L-BFGS-B",
+    "options": {
+      "maxiter": 400,
+      "gtol": 1e-06,
+      "ftol": 1e-12
+    },
+    "l2_penalty": 0.1,
+    "penalty_scope": "coefficients only; intercept unpenalized; mean observation loss"
+  },
+  "numeric_features": [
+    "degree",
+    "degree_growth_1",
+    "degree_growth_2",
+    "degree_growth_1_missing",
+    "degree_growth_2_missing",
+    "age",
+    "age_missing",
+    "left_censored"
+  ],
+  "categorical_features": [
+    "chapter",
+    "section"
+  ],
+  "numeric_preprocessing": "same training-only scaling, missing values, and signed-log features as primary Poisson",
+  "categorical_preprocessing": "same training-only one-hot encoding as primary Poisson",
+  "purpose": "expectation-model sensitivity for observed Surprise; frozen forecasting results left untouched",
+  "fits": [
+    {
+      "status": "fitted",
+      "poisson_iterations": 88,
+      "poisson_max_abs_difference_vs_published": 0.0,
+      "nb2_iterations": 23,
+      "nb2_gradient_max_abs": 9.228944779012552e-07,
+      "nb2_optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "year": 2023,
+      "train_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "train_rows": 269189,
+      "latest_training_endpoint": 2023,
+      "dispersion": 0.24898161905400393
+    },
+    {
+      "status": "fitted",
+      "poisson_iterations": 71,
+      "poisson_max_abs_difference_vs_published": 0.0,
+      "nb2_iterations": 22,
+      "nb2_gradient_max_abs": 7.691021751119777e-07,
+      "nb2_optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "year": 2024,
+      "train_origins": [
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
+      "train_rows": 310896,
+      "latest_training_endpoint": 2024,
+      "dispersion": 0.24557425825954382
+    }
+  ]
+}

@@ -1,0 +1,335 @@
+{
+  "source": "https://networks.skewed.de/net/metamath_setmm",
+  "upstream": "https://github.com/metamath/set.mm",
+  "publisher_snapshot_pin_source": "https://git.skewed.de/count0/netzschleuder/-/blob/master/entries/metamath_setmm/__init__.py",
+  "upstream_license": "CC0",
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "edge_direction": "prerequisite -> theorem using it",
+  "edge_semantics": "binary direct proof dependency from that year's published snapshot",
+  "node_index": "dense zero-based annual index from the archive; not a cross-year key",
+  "theorem_id": "chronological stable integer for all assertion kinds; use kind=theorem for eligibility",
+  "contributed": "archive contribution annotation in UTC Unix seconds; -1 missing; distinct from first_year",
+  "left_censoring": "first observed in the first available snapshot of this run, 2015",
+  "identity_method": "Retain active names, reuse a historical name's last unoccupied identity on reappearance, and map one-to-one renames supported by upstream first-parent commit subjects and exact kind and assertion text at both endpoints.",
+  "identity_limitations": "Annual snapshots lack essential and distinct-variable constraints in statement text. Text equality is never used alone for a rename. Ambiguous renames, transformations, chains and undocumented renames can remain unresolved. Same-name semantic reuse may be labeled as a statement or kind change. Intra-year appearances between endpoints are unobserved.",
+  "snapshots": [
+    {
+      "year": 2015,
+      "source_commit": "b51d49674d85dba11542bb1f3f0a75ed9dcf0551",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2015.csv.zip",
+      "archive_sha256": "d15a8070b8682169a93c36fe374db6f37176d5d8e7a3cbb12e56f9a2ac02f680",
+      "archive_bytes": 3174546,
+      "assertions": 29244,
+      "archived_edge_rows": 803801,
+      "binary_edges": 803801,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 98,
+        "definition": 983,
+        "syntax": 999,
+        "theorem": 27164
+      },
+      "nonunit_reference_rows": 303761,
+      "missing_contributed": 1000,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "identity_events": {}
+    },
+    {
+      "year": 2016,
+      "source_commit": "d3c116ab7db67993e022b3007b3f3ef508ec296d",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2016.csv.zip",
+      "archive_sha256": "da12271f3a350b5d8ec1ec90ff74719ae41c6451e6bcbc668051be29b57f3c5a",
+      "archive_bytes": 3357583,
+      "assertions": 30379,
+      "archived_edge_rows": 849904,
+      "binary_edges": 849904,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 100,
+        "definition": 1027,
+        "syntax": 1036,
+        "theorem": 28216
+      },
+      "nonunit_reference_rows": 320205,
+      "missing_contributed": 1038,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 0,
+      "identity_events": {
+        "new": 2669,
+        "retired": 1534,
+        "statement_changed": 2662
+      }
+    },
+    {
+      "year": 2017,
+      "source_commit": "8fc62600ecab6882174b6f35c1db5299287ce62f",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2017.csv.zip",
+      "archive_sha256": "6360f58cb2c02eae3ebe86af872c8e3031b38ef554e5d19a8e605af2c7971ea5",
+      "archive_bytes": 3615219,
+      "assertions": 31981,
+      "archived_edge_rows": 916147,
+      "binary_edges": 916147,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 94,
+        "definition": 994,
+        "syntax": 1010,
+        "theorem": 29883
+      },
+      "nonunit_reference_rows": 348244,
+      "missing_contributed": 996,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 2,
+      "identity_events": {
+        "kind_changed": 2,
+        "new": 3450,
+        "reappeared": 1,
+        "retired": 1849,
+        "statement_changed": 310
+      }
+    },
+    {
+      "year": 2018,
+      "source_commit": "2e21aa61bee33236705466b8577749eca49f5b82",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2018.csv.zip",
+      "archive_sha256": "268559af5c6c0c7cd1bd916093367cdaf5bac53bb744806f81b635afff50f64b",
+      "archive_bytes": 3893849,
+      "assertions": 34034,
+      "archived_edge_rows": 987993,
+      "binary_edges": 987993,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 98,
+        "definition": 1036,
+        "syntax": 1052,
+        "theorem": 31848
+      },
+      "nonunit_reference_rows": 374014,
+      "missing_contributed": 1031,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 0,
+      "identity_events": {
+        "new": 2850,
+        "reappeared": 14,
+        "retired": 811,
+        "statement_changed": 144
+      }
+    },
+    {
+      "year": 2019,
+      "source_commit": "f95b9b427eaedf4c18b794f357df2de71ba9d4f6",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2019.csv.zip",
+      "archive_sha256": "90f7ed78c736f520050f42a86bda0941ab9475f9d79b7fe500a857e3a14d308a",
+      "archive_bytes": 4290904,
+      "assertions": 36633,
+      "archived_edge_rows": 1088443,
+      "binary_edges": 1088443,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 106,
+        "definition": 1112,
+        "syntax": 1129,
+        "theorem": 34286
+      },
+      "nonunit_reference_rows": 416262,
+      "missing_contributed": 1104,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 0,
+      "identity_events": {
+        "new": 3147,
+        "reappeared": 3,
+        "retired": 551,
+        "statement_changed": 816
+      }
+    },
+    {
+      "year": 2020,
+      "source_commit": "55fe226d84fca15cf4fbb6bcc0e3ee0e00fe640e",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2020.csv.zip",
+      "archive_sha256": "bc28b17036810d6998966dd4e7ded33e852081583cc8709f391168f53801eb58",
+      "archive_bytes": 4778611,
+      "assertions": 40426,
+      "archived_edge_rows": 1213085,
+      "binary_edges": 1213085,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 114,
+        "definition": 1267,
+        "syntax": 1286,
+        "theorem": 37759
+      },
+      "nonunit_reference_rows": 463935,
+      "missing_contributed": 1260,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 0,
+      "identity_events": {
+        "new": 4627,
+        "reappeared": 19,
+        "retired": 853,
+        "statement_changed": 401
+      }
+    },
+    {
+      "year": 2021,
+      "source_commit": "7455dd7bb5f5ca2b044371f720e67994a0da6750",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2021.csv.zip",
+      "archive_sha256": "7c097151b952503436c77cb94b30e279bf2fdd203848c115a021574a9286cdcf",
+      "archive_bytes": 4975794,
+      "assertions": 42119,
+      "archived_edge_rows": 1260493,
+      "binary_edges": 1260493,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 120,
+        "definition": 1251,
+        "syntax": 1271,
+        "theorem": 39477
+      },
+      "nonunit_reference_rows": 481655,
+      "missing_contributed": 1245,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 0,
+      "identity_events": {
+        "new": 3305,
+        "reappeared": 42,
+        "retired": 1654,
+        "statement_changed": 334
+      }
+    },
+    {
+      "year": 2022,
+      "source_commit": "7a4a1886b2a661013ba432e0b513aa1964a1608a",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2022.csv.zip",
+      "archive_sha256": "66405442ab05e83c533cde184120700f8340a8e9f7a98cec11bfa78e2d234d13",
+      "archive_bytes": 5073776,
+      "assertions": 43270,
+      "archived_edge_rows": 1283652,
+      "binary_edges": 1283652,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 119,
+        "definition": 1287,
+        "syntax": 1308,
+        "theorem": 40556
+      },
+      "nonunit_reference_rows": 488049,
+      "missing_contributed": 1282,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 28,
+      "identity_events": {
+        "new": 1811,
+        "reappeared": 69,
+        "rename": 1,
+        "retired": 729,
+        "statement_changed": 174
+      }
+    },
+    {
+      "year": 2023,
+      "source_commit": "f81542d33adb25c56983a1325e060abe0e334156",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2023.csv.zip",
+      "archive_sha256": "bf560f701537a50fdae4bcff55fe728a27fde13e4c86ed1cef46162c8ef76b06",
+      "archive_bytes": 5198229,
+      "assertions": 44507,
+      "archived_edge_rows": 1312934,
+      "binary_edges": 1312934,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 118,
+        "definition": 1337,
+        "syntax": 1345,
+        "theorem": 41707
+      },
+      "nonunit_reference_rows": 498520,
+      "missing_contributed": 1329,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 116,
+      "identity_events": {
+        "new": 2065,
+        "reappeared": 33,
+        "rename": 104,
+        "retired": 861,
+        "statement_changed": 79
+      }
+    },
+    {
+      "year": 2024,
+      "source_commit": "f9d5a5229a02952910ce0a13e5e53906e671669b",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2024.csv.zip",
+      "archive_sha256": "00cde91a9095a035b4a7e2855a169d5e8daeeaa37abfc3e1f2718855d833844a",
+      "archive_bytes": 5455479,
+      "assertions": 46567,
+      "archived_edge_rows": 1375967,
+      "binary_edges": 1375967,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 118,
+        "definition": 1359,
+        "syntax": 1367,
+        "theorem": 43723
+      },
+      "nonunit_reference_rows": 522759,
+      "missing_contributed": 1351,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 44,
+      "identity_events": {
+        "new": 2495,
+        "reappeared": 30,
+        "rename": 32,
+        "retired": 465,
+        "statement_changed": 160
+      }
+    },
+    {
+      "year": 2025,
+      "source_commit": "cad4c6b1069b00ff7742b1bdc52314643ff3519e",
+      "archive_url": "https://networks.skewed.de/net/metamath_setmm/files/2025.csv.zip",
+      "archive_sha256": "baeb45662848a60b9033e34e9795d9eb55ed365b7c517005c582a9cd42a778b0",
+      "archive_bytes": 5876421,
+      "assertions": 49765,
+      "archived_edge_rows": 1484326,
+      "binary_edges": 1484326,
+      "duplicates_removed": 0,
+      "kind_counts": {
+        "axiom": 125,
+        "definition": 1413,
+        "syntax": 1421,
+        "theorem": 46806
+      },
+      "nonunit_reference_rows": 567698,
+      "missing_contributed": 1403,
+      "source_index_always_less_than_target": true,
+      "known_direction_ax_mp_to_mp2": true,
+      "rename_commit_subject_candidates": 39,
+      "identity_events": {
+        "new": 3896,
+        "reappeared": 39,
+        "rename": 9,
+        "retired": 737,
+        "statement_changed": 198
+      }
+    }
+  ]
+}

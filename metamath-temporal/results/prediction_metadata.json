@@ -1,0 +1,303 @@
+{
+  "horizon_years": 1,
+  "origins": {
+    "warm_up": [
+      2015,
+      2016
+    ],
+    "train": [
+      2017,
+      2018,
+      2019,
+      2020
+    ],
+    "validation": [
+      2021,
+      2022
+    ],
+    "test": [
+      2023,
+      2024
+    ]
+  },
+  "model_selection": {
+    "objective": "Arithmetic mean of validation NDCG@10/50/100 across both origins",
+    "tie_resolution": "Smaller max_leaf_nodes",
+    "selection_fit_rows": 133776,
+    "validation_rows": 80033,
+    "selection_training_latest_endpoint": 2021,
+    "choices": [
+      {
+        "method": "boost_graph",
+        "target": "direct_impact",
+        "selected_max_leaf_nodes": 31,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.5080389128971005,
+          "31": 0.5094584119097855
+        }
+      },
+      {
+        "method": "boost_graph",
+        "target": "cascade_impact",
+        "selected_max_leaf_nodes": 15,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.9349049448977462,
+          "31": 0.6842646600723036
+        }
+      },
+      {
+        "method": "boost_graph",
+        "target": "unexpected_impact",
+        "selected_max_leaf_nodes": 15,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.12208117644043315,
+          "31": 0.11167894513654622
+        }
+      },
+      {
+        "method": "boost_time",
+        "target": "direct_impact",
+        "selected_max_leaf_nodes": 31,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.5632990217089158,
+          "31": 0.6229202652107475
+        }
+      },
+      {
+        "method": "boost_time",
+        "target": "cascade_impact",
+        "selected_max_leaf_nodes": 15,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.5134903092824785,
+          "31": 0.4408402652954065
+        }
+      },
+      {
+        "method": "boost_time",
+        "target": "unexpected_impact",
+        "selected_max_leaf_nodes": 15,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.08377994480456355,
+          "31": 0.07657076429909797
+        }
+      },
+      {
+        "method": "boost_graph_time_only",
+        "target": "direct_impact",
+        "selected_max_leaf_nodes": 15,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.661276214648547,
+          "31": 0.6549830214178419
+        }
+      },
+      {
+        "method": "boost_graph_time_only",
+        "target": "cascade_impact",
+        "selected_max_leaf_nodes": 15,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.7644107979730453,
+          "31": 0.6483885175806605
+        }
+      },
+      {
+        "method": "boost_graph_time_only",
+        "target": "unexpected_impact",
+        "selected_max_leaf_nodes": 31,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.2897167756397205,
+          "31": 0.29891531012359607
+        }
+      },
+      {
+        "method": "boost_full",
+        "target": "direct_impact",
+        "selected_max_leaf_nodes": 31,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.6009669388856058,
+          "31": 0.631764788889533
+        }
+      },
+      {
+        "method": "boost_full",
+        "target": "cascade_impact",
+        "selected_max_leaf_nodes": 15,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.7659204440269624,
+          "31": 0.7392008792919613
+        }
+      },
+      {
+        "method": "boost_full",
+        "target": "unexpected_impact",
+        "selected_max_leaf_nodes": 31,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.25440095964595744,
+          "31": 0.26195740479855206
+        }
+      },
+      {
+        "method": "boost_full_no_age",
+        "target": "direct_impact",
+        "selected_max_leaf_nodes": 31,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.6076519332234862,
+          "31": 0.6333037551241876
+        }
+      },
+      {
+        "method": "boost_full_no_age",
+        "target": "cascade_impact",
+        "selected_max_leaf_nodes": 15,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.737909869112555,
+          "31": 0.6454245072622291
+        }
+      },
+      {
+        "method": "boost_full_no_age",
+        "target": "unexpected_impact",
+        "selected_max_leaf_nodes": 31,
+        "validation_mean_ndcg_by_max_leaf_nodes": {
+          "15": 0.23039982337547174,
+          "31": 0.24435239275240403
+        }
+      }
+    ]
+  },
+  "frozen_final_fit": {
+    "training_origins": [
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "training_latest_endpoint": 2023,
+    "training_rows": 213809,
+    "test_rows": 85430
+  },
+  "baselines": {
+    "random_seed_plus_origin": 72026,
+    "degree_growth": "One-year growth, missing score below observed growth at the same origin",
+    "age_degree": "Ridge (alpha=1) on log1p age and degree, plus age-missing flag",
+    "ranking_baseline_mae": "Not defined for ranking-only scores"
+  },
+  "boosting": {
+    "estimator": "HistGradientBoostingRegressor",
+    "loss_by_target": {
+      "direct_impact": "poisson",
+      "cascade_impact": "poisson",
+      "unexpected_impact": "squared_error"
+    },
+    "params": {
+      "learning_rate": 0.08,
+      "max_iter": 80,
+      "max_bins": 128,
+      "min_samples_leaf": 30,
+      "l2_regularization": 0.1,
+      "early_stopping": false,
+      "random_state": 72026
+    },
+    "leaf_grid": [
+      15,
+      31
+    ],
+    "features": {
+      "boost_graph": [
+        [
+          "degree",
+          "in_degree",
+          "descendant_count",
+          "pagerank",
+          "topological_depth"
+        ],
+        []
+      ],
+      "boost_time": [
+        [
+          "degree_growth_1",
+          "degree_growth_2",
+          "degree_growth_1_missing",
+          "degree_growth_2_missing",
+          "age",
+          "age_missing",
+          "left_censored"
+        ],
+        []
+      ],
+      "boost_graph_time_only": [
+        [
+          "degree",
+          "in_degree",
+          "descendant_count",
+          "pagerank",
+          "topological_depth",
+          "degree_growth_1",
+          "degree_growth_2",
+          "degree_growth_1_missing",
+          "degree_growth_2_missing",
+          "age",
+          "age_missing",
+          "left_censored"
+        ],
+        []
+      ],
+      "boost_full": [
+        [
+          "degree",
+          "in_degree",
+          "descendant_count",
+          "pagerank",
+          "topological_depth",
+          "degree_growth_1",
+          "degree_growth_2",
+          "degree_growth_1_missing",
+          "degree_growth_2_missing",
+          "age",
+          "age_missing",
+          "left_censored"
+        ],
+        [
+          "chapter",
+          "section"
+        ]
+      ],
+      "boost_full_no_age": [
+        [
+          "degree",
+          "in_degree",
+          "descendant_count",
+          "pagerank",
+          "topological_depth",
+          "degree_growth_1",
+          "degree_growth_2",
+          "degree_growth_1_missing",
+          "degree_growth_2_missing"
+        ],
+        [
+          "chapter",
+          "section"
+        ]
+      ]
+    },
+    "categories": "Training-only encoding; rare categories pooled and unseen categories missing"
+  },
+  "metrics": {
+    "ndcg_gain": {
+      "direct_impact": "count",
+      "cascade_impact": "count",
+      "unexpected_impact": "exp(unexpected_impact)"
+    },
+    "precision": "Exact overlap with observed top-K, divided by min(K, candidates)",
+    "tie_resolution": "Numeric int64 theorem_id ascending for true and predicted order",
+    "spearman": "Average ranks for ties; undefined for constant labels or scores",
+    "all_zero_target": "Flagged explicitly; NDCG undefined"
+  },
+  "software": {
+    "numpy": "2.2.2",
+    "pandas": "2.3.3",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.8.0"
+  }
+}

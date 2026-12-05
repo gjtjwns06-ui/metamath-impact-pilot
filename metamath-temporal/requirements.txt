@@ -1,0 +1,8 @@
+numpy>=2.0,<3
+numba>=0.61,<0.69
+pandas>=2.2,<3
+pyarrow>=16,<26
+scipy>=1.13,<2
+scikit-learn>=1.4,<2
+matplotlib>=3.8,<4
+threadpoolctl>=3.1,<4
