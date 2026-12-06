@@ -8,7 +8,7 @@ Doyoung의 코드(기준 커밋 `aa2c24d`)로 두 데이터셋을 비교했다. 
 - **Gene Ontology**는 Ours가 9개 설정 중 7개에서 전체 오차(MSE) 평균 1위였다. PageRank는 급상승 찾기(SCR) 비교 27개 중 18개에서 평균 1위였다.
 - 평균 순위는 시험 월의 평균이다. 모델 간 차이의 불확실성은 같은 시험 월을 짝지은 95% 보정 신뢰구간으로 평가했다.
 
-[결론과 표별 해석을 담은 PDF](../../output/pdf/monthly_ablation_60_appendix_ko.pdf) · [Ours의 순위를 설명한 A4 PDF](../../output/pdf/metamath_gene_ours_why_ko.pdf) · [전체 표의 Markdown](reports/monthly_ablation_appendix_ko.md)
+[결론과 표별 해석을 담은 PDF](../../output/pdf/monthly_ablation_60_appendix_ko.pdf) · [Ours의 순위를 설명한 A4 PDF](../../output/pdf/metamath_gene_ours_why_ko.pdf) · [전체 표의 Markdown](reports/monthly_ablation_60_appendix_ko.md) · [순위 분석 Markdown](reports/metamath_gene_ours_why_ko.md)
 
 ## 결과 파일
 
