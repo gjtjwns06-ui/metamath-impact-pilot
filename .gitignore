@@ -4,3 +4,6 @@ __pycache__/
 /metamath-history.git/
 /metamath-patches/
 /output/*.zip
+
+# Generated temporal-surprise inputs, predictions and checkpoints
+/.runs/

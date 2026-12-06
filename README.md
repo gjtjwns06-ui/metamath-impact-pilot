@@ -4,6 +4,42 @@ Metamath `set.mm`에서 기존 정리가 향후 30일 동안 새 증명에 얼�
 
 [실험·알고리즘·모델 보고서 PDF](output/pdf/metamath_impact_report_ko.pdf) · [전체 평가 결과와 모델 설정](results/summary.json)
 
+## 다른 데이터셋에서 MSE·SCR 실험
+
+두 파일 `nodes.csv`(노드 ID, 최초 관측 구간)와 `edges.csv`(참조하는 노드, 참조받는 노드)를 준비하면 Historical Mean, Linear Trend, GraphSAGE, TGN, Preferential Attachment, PageRank, Ours(R002_C03)를 같은 기준으로 실행할 수 있다. 동봉 날짜별 Metamath 자료와 로컬 SNAP HEP 인용 목록은 제공한 변환기로 실행용 형식을 만든다.
+
+```bash
+python -m pip install -r requirements-surprise.txt
+python -m temporal_surprise prepare-metamath --source data --output .runs/metamath_input
+python -m temporal_surprise run --config .runs/metamath_input/experiment.json --output .runs/metamath
+python -m temporal_surprise report --output .runs/metamath
+```
+
+기본값은 `L=6, H=3, γ=0.5, seed=0`이다. 기본만 확인하려면 실행 명령에 `--base-only`를, CUDA 환경에서는 `--device cuda:0`을 추가한다. 전체 스윕은 `L=3·12`, `H=1·6`, `γ=0·0.25·0.75·1`을 한 변수씩 바꾼다. 같은 출력 경로로 재실행하면 체크포인트를 사용한다. [사용자 데이터의 CSV·설정 형식과 모델 명세](docs/temporal-surprise.md)
+
+### 생성 표 예시 · Metamath 기본 설정
+
+동봉 증명 의존 그래프에서 완전한 5일 구간을 사용해 정리 3,203개와 의존 간선 28,723개를 구성했다. 아래는 기본 설정의 실제 테스트 6구간 결과다. 첫 표는 평균 ± 구간 간 SD이며, 둘째 표는 같은 구간에서 짝지은 차이의 95% 구간이다. Δ는 양수일수록 Ours에 유리하다.
+
+| 모델 | MSE ↓ | SCR@25+ ↑ | SCR@50+ ↑ | SCR@100+ ↑ |
+| --- | --- | --- | --- | --- |
+| Historical Mean | 0.236084 ± 0.060081 | 0.048253 ± 0.039516 | 0.039068 ± 0.030210 | 0.066028 ± 0.025155 |
+| Linear Trend | 0.308798 ± 0.078672 | 0.147609 ± 0.111193 | 0.207929 ± 0.099763 | 0.273117 ± 0.136278 |
+| GraphSAGE | 0.309826 ± 0.094412 | 0.144194 ± 0.074555 | 0.206572 ± 0.044090 | 0.252251 ± 0.032162 |
+| TGN | **0.202870 ± 0.063467** | 0.277582 ± 0.080478 | **0.327546 ± 0.072226** | 0.336751 ± 0.060145 |
+| Preferential Attachment | 0.242784 ± 0.045992 | **0.288714 ± 0.037147** | 0.298564 ± 0.056938 | **0.358723 ± 0.045939** |
+| PageRank | 0.333325 ± 0.072734 | 0.203927 ± 0.038493 | 0.239940 ± 0.087828 | 0.256620 ± 0.061926 |
+| Ours | 0.221948 ± 0.098140 | 0.217532 ± 0.059653 | 0.300438 ± 0.064271 | 0.330320 ± 0.068897 |
+
+| 지표 | 가장 강한 벤치마크 | Δ · Ours 우세 방향 | 짝지은 95% CI | 보정 95% CI | 구간 판정 | Ours가 6개 모두 앞섬 |
+| --- | --- | --- | --- | --- | --- | --- |
+| MSE | TGN | -0.019078 | [-0.04134, +0.00318] | [-0.04258, +0.00442] | 유보 | 유보 |
+| SCR@25+ | Preferential Attachment | -0.071182 | [-0.08719, -0.05518] | [-0.08831, -0.05406] | 벤치마크 우세 | 열세 |
+| SCR@50+ | TGN | -0.027108 | [-0.05181, -0.00241] | [-0.05974, +0.00553] | 유보 | 유보 |
+| SCR@100+ | Preferential Attachment | -0.028404 | [-0.03753, -0.01927] | [-0.03866, -0.01814] | 벤치마크 우세 | 열세 |
+
+전체 스윕의 표는 `.runs/metamath/report.md`에 생성된다. `all_model_metrics.csv`는 모든 모델, `ablation_summary.csv`는 설정별 외부 최고 모델과 Ours, `paired_intervals.csv`는 Ours와 각 벤치마크의 직접 비교를 담는다. `monthly_metrics.csv`와 날짜별 원시 예측도 저장된다.
+
 ## 실험 진행 방식
 
 1. **기존 정리 표본 선정.** 2024년 8월 31일 기준으로 직접 사용 수가 가장 높았던 정리 600개와, 나머지 정리 가운데 라벨 해시로 고른 1,200개를 남겼다. 이후 관측된 고유 신규 정리 1,414개를 추가했다.
