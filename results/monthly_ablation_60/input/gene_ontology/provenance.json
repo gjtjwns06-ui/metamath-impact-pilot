@@ -1,0 +1,559 @@
+{
+  "archive": "https://release.geneontology.org/",
+  "window": [
+    "2014-01",
+    "2018-12"
+  ],
+  "selection": "Latest official release in each calendar month. Uses a continuous 60-month archive.",
+  "nodes": 46058,
+  "edges": 76473,
+  "terms_by_namespace": {
+    "biological_process": 30396,
+    "cellular_component": 4269,
+    "molecular_function": 11393
+  },
+  "edge_semantics": "First active observation of a GO term to each explicit active is_a parent.",
+  "left_censoring": "Active terms in the first release are assigned period 0, and previous terms are retained when revised or obsoleted.",
+  "snapshots": [
+    {
+      "month": "2014-01",
+      "release": "2014-01-01",
+      "url": "https://release.geneontology.org/2014-01-01/ontology/go.obo",
+      "sha256": "f05e034d21d9c8d1edd418e72328739a44e0f963e8c477e3fa944ac3d50d7703",
+      "active_terms": 38496,
+      "first_observed_terms": 38496,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-02",
+      "release": "2014-02-01",
+      "url": "https://release.geneontology.org/2014-02-01/ontology/go.obo",
+      "sha256": "d62dc55fb622b53fe07e3013128df1af3478cef328a61988fc2243a0e524e319",
+      "active_terms": 38618,
+      "first_observed_terms": 125,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-03",
+      "release": "2014-03-01",
+      "url": "https://release.geneontology.org/2014-03-01/ontology/go.obo",
+      "sha256": "56b3b4c48968f7e826733e6594d4bd8cf5488522f89ab4b360a7e065ad4e8fdf",
+      "active_terms": 38738,
+      "first_observed_terms": 120,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-04",
+      "release": "2014-04-01",
+      "url": "https://release.geneontology.org/2014-04-01/ontology/go.obo",
+      "sha256": "89aad0d6f716db111ff7e83d68ea79e12b0f6dab8d163a4e09d6e7326de79c12",
+      "active_terms": 38929,
+      "first_observed_terms": 196,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-05",
+      "release": "2014-05-01",
+      "url": "https://release.geneontology.org/2014-05-01/ontology/go.obo",
+      "sha256": "f8b5183351ffbe131099422674d7ff384bc40b653d7ef06198ab385c4443035d",
+      "active_terms": 39127,
+      "first_observed_terms": 200,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-06",
+      "release": "2014-06-01",
+      "url": "https://release.geneontology.org/2014-06-01/ontology/go.obo",
+      "sha256": "8a071df2edb276128f6c6e73cfb8fe2de607a764f0afb735e21641d2b3fc00dc",
+      "active_terms": 39326,
+      "first_observed_terms": 206,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-07",
+      "release": "2014-07-01",
+      "url": "https://release.geneontology.org/2014-07-01/ontology/go.obo",
+      "sha256": "43424ef08951c6eff7e6729af7fff41c2ff5edc700693cb07a058e9fe09d522e",
+      "active_terms": 39427,
+      "first_observed_terms": 101,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-08",
+      "release": "2014-08-01",
+      "url": "https://release.geneontology.org/2014-08-01/ontology/go.obo",
+      "sha256": "8dbbe958df3562f0cbaf611aa39bf35457df27b8872a8247f8649dee9a0f5c9d",
+      "active_terms": 39601,
+      "first_observed_terms": 177,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-09",
+      "release": "2014-09-01",
+      "url": "https://release.geneontology.org/2014-09-01/ontology/go.obo",
+      "sha256": "e90706b7aad7ff7813ecdd798c3eabb9cb973a9935fbe0a11f9e8e466396735f",
+      "active_terms": 39852,
+      "first_observed_terms": 252,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-10",
+      "release": "2014-10-01",
+      "url": "https://release.geneontology.org/2014-10-01/ontology/go.obo",
+      "sha256": "243584ea178b3cffa5584a31d95dd01eb8ab0d1e3ce14b390903c8e77087201b",
+      "active_terms": 40021,
+      "first_observed_terms": 170,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-11",
+      "release": "2014-11-01",
+      "url": "https://release.geneontology.org/2014-11-01/ontology/go.obo",
+      "sha256": "5b4ca5a0073bb17d123fd10bb126de5f791f6d06329b090751af9f790a492e62",
+      "active_terms": 40162,
+      "first_observed_terms": 145,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2014-12",
+      "release": "2014-12-01",
+      "url": "https://release.geneontology.org/2014-12-01/ontology/go.obo",
+      "sha256": "74918157765da8d86ad0d72c1e182127bd8b81e002037b2fa1470f438c87dd6f",
+      "active_terms": 40338,
+      "first_observed_terms": 177,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-01",
+      "release": "2015-01-01",
+      "url": "https://release.geneontology.org/2015-01-01/ontology/go.obo",
+      "sha256": "c92b901d99f6aee3872a49046fa453d7354b8f1e6bb58122f02e0e3493e77d1f",
+      "active_terms": 40470,
+      "first_observed_terms": 138,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-02",
+      "release": "2015-02-01",
+      "url": "https://release.geneontology.org/2015-02-01/ontology/go.obo",
+      "sha256": "726295d3637af90ede716f9f626f13db6bb4316d3f1cf8eee0169f229cb8d84a",
+      "active_terms": 40590,
+      "first_observed_terms": 137,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-03",
+      "release": "2015-03-01",
+      "url": "https://release.geneontology.org/2015-03-01/ontology/go.obo",
+      "sha256": "8ab3fd0f695ef916e0b3ede16b1788ff5cebc7b16e5d5a5ce249623393374923",
+      "active_terms": 40705,
+      "first_observed_terms": 159,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-04",
+      "release": "2015-04-01",
+      "url": "https://release.geneontology.org/2015-04-01/ontology/go.obo",
+      "sha256": "5d38ecda78c5285a66b76cd5e67525015e6803b065ba9beaaa07b9937084f1e9",
+      "active_terms": 40911,
+      "first_observed_terms": 211,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-05",
+      "release": "2015-05-01",
+      "url": "https://release.geneontology.org/2015-05-01/ontology/go.obo",
+      "sha256": "c82dacef3234726517c4b5ccd7f98ba47f8e08a12db8c95df64f7c0e622dd0e4",
+      "active_terms": 41077,
+      "first_observed_terms": 169,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-06",
+      "release": "2015-06-01",
+      "url": "https://release.geneontology.org/2015-06-01/ontology/go.obo",
+      "sha256": "b61d7605612147f3a1143aeccfe38ecdda95dc0eb87a9f7fb30f0c37818b4aba",
+      "active_terms": 41232,
+      "first_observed_terms": 157,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-07",
+      "release": "2015-07-01",
+      "url": "https://release.geneontology.org/2015-07-01/ontology/go.obo",
+      "sha256": "4580db046eb1a7894579e01e90d6b6bf69bde84a87e16075b2903358dc300db6",
+      "active_terms": 41423,
+      "first_observed_terms": 197,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-08",
+      "release": "2015-08-01",
+      "url": "https://release.geneontology.org/2015-08-01/ontology/go.obo",
+      "sha256": "0c0bb807ac439b623f8f8228eebb90016f7b6a5f08fe3531b2f66f6741813aa7",
+      "active_terms": 41589,
+      "first_observed_terms": 180,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-09",
+      "release": "2015-09-01",
+      "url": "https://release.geneontology.org/2015-09-01/ontology/go.obo",
+      "sha256": "825e9f0fb23ea3797ea4fa0cc9d7b86f0bc02efd58f843e4024e6fad8533780c",
+      "active_terms": 41733,
+      "first_observed_terms": 144,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-10",
+      "release": "2015-10-01",
+      "url": "https://release.geneontology.org/2015-10-01/ontology/go.obo",
+      "sha256": "ee484a6a58adbed61562f324831bed568e6afb97e083556c28dde66d62c279d5",
+      "active_terms": 41833,
+      "first_observed_terms": 100,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-11",
+      "release": "2015-11-01",
+      "url": "https://release.geneontology.org/2015-11-01/ontology/go.obo",
+      "sha256": "53ad2a9a5f438ca435bb9ec338151dd01d9385b3a46334ea4d68a2292100743b",
+      "active_terms": 41952,
+      "first_observed_terms": 119,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2015-12",
+      "release": "2015-12-01",
+      "url": "https://release.geneontology.org/2015-12-01/ontology/go.obo",
+      "sha256": "db4cf2b1fe734e535e13f134e03ed854cc3bf7aa968946213843612fa638d36a",
+      "active_terms": 42045,
+      "first_observed_terms": 94,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-01",
+      "release": "2016-01-01",
+      "url": "https://release.geneontology.org/2016-01-01/ontology/go.obo",
+      "sha256": "67da99f8a4ef1cb114f17a619fb7d45874a5acc043f67cc85300f6f96fdba90d",
+      "active_terms": 42108,
+      "first_observed_terms": 69,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-02",
+      "release": "2016-02-01",
+      "url": "https://release.geneontology.org/2016-02-01/ontology/go.obo",
+      "sha256": "31517e873d3016d722d3ce4676d93b785866893ed89f95091dcfade5ae9e0b3b",
+      "active_terms": 42277,
+      "first_observed_terms": 169,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-03",
+      "release": "2016-03-01",
+      "url": "https://release.geneontology.org/2016-03-01/ontology/go.obo",
+      "sha256": "41f68e8d313dad04db79e7d115ea96de596c74a6e99787efbbcea7f4fd3a121d",
+      "active_terms": 42341,
+      "first_observed_terms": 66,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-04",
+      "release": "2016-04-01",
+      "url": "https://release.geneontology.org/2016-04-01/ontology/go.obo",
+      "sha256": "26a886b8f1ff71340a753152acd1b0406edc007d5f0608776291a1c166c869fd",
+      "active_terms": 42511,
+      "first_observed_terms": 184,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-05",
+      "release": "2016-05-01",
+      "url": "https://release.geneontology.org/2016-05-01/ontology/go.obo",
+      "sha256": "c7232040e4dddf921bc70a53fe06fddc0d5d13880f9c99138cf476c96829d443",
+      "active_terms": 42716,
+      "first_observed_terms": 214,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-06",
+      "release": "2016-06-01",
+      "url": "https://release.geneontology.org/2016-06-01/ontology/go.obo",
+      "sha256": "9b4c0c28d73ba41ae4c684d78b354d2c8bea691a5d759d4cdd188eecdd307ca2",
+      "active_terms": 42819,
+      "first_observed_terms": 124,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-07",
+      "release": "2016-07-01",
+      "url": "https://release.geneontology.org/2016-07-01/ontology/go.obo",
+      "sha256": "5370832292915b6066c246820359e813b576927d9b413884acf812f3e9420d5d",
+      "active_terms": 43049,
+      "first_observed_terms": 235,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-08",
+      "release": "2016-08-01",
+      "url": "https://release.geneontology.org/2016-08-01/ontology/go.obo",
+      "sha256": "42ee0a3c31b9eef2dac6021483da3addf3992c0d2a6d5adbc47effcc2eee83a2",
+      "active_terms": 43127,
+      "first_observed_terms": 78,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-09",
+      "release": "2016-09-01",
+      "url": "https://release.geneontology.org/2016-09-01/ontology/go.obo",
+      "sha256": "d14d4b8dfbd376495430f03596119f1e1a7c4c68944333b341b7dda17addfce8",
+      "active_terms": 43286,
+      "first_observed_terms": 168,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-10",
+      "release": "2016-10-01",
+      "url": "https://release.geneontology.org/2016-10-01/ontology/go.obo",
+      "sha256": "22de4633c572cd32ba01fdfc263c65ad66c8610f7f19a2f29adcc28e19e0937e",
+      "active_terms": 43435,
+      "first_observed_terms": 156,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-11",
+      "release": "2016-11-01",
+      "url": "https://release.geneontology.org/2016-11-01/ontology/go.obo",
+      "sha256": "e6fd406b1bccbfa35f8f33536e74312f71ae38206ff1c7f582430814ed7db070",
+      "active_terms": 43647,
+      "first_observed_terms": 229,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2016-12",
+      "release": "2016-12-01",
+      "url": "https://release.geneontology.org/2016-12-01/ontology/go.obo",
+      "sha256": "c76c2627bb5ed730fedc9e9aeb152f23ee5b04a2272068895072cfe437147823",
+      "active_terms": 43896,
+      "first_observed_terms": 257,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-01",
+      "release": "2017-01-01",
+      "url": "https://release.geneontology.org/2017-01-01/ontology/go.obo",
+      "sha256": "100d9a8c79728d17ce061b5998647d2b00445b3da352aeebe5bc675cdbbd2b88",
+      "active_terms": 43973,
+      "first_observed_terms": 83,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-02",
+      "release": "2017-02-01",
+      "url": "https://release.geneontology.org/2017-02-01/ontology/go.obo",
+      "sha256": "14de480698d16f393867f8b41a2fae23a8ab017b75c24370197136594ccf6cf5",
+      "active_terms": 44307,
+      "first_observed_terms": 347,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-03",
+      "release": "2017-03-01",
+      "url": "https://release.geneontology.org/2017-03-01/ontology/go.obo",
+      "sha256": "41408603efef8a2ca2dd13029e54db33fa406513876d2509dfa557bee618f930",
+      "active_terms": 44449,
+      "first_observed_terms": 157,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-04",
+      "release": "2017-04-01",
+      "url": "https://release.geneontology.org/2017-04-01/ontology/go.obo",
+      "sha256": "61ae4e9d94a3238a880ab66da965970f27d00e94540503a741602549ffdd32ca",
+      "active_terms": 44528,
+      "first_observed_terms": 125,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-05",
+      "release": "2017-05-01",
+      "url": "https://release.geneontology.org/2017-05-01/ontology/go.obo",
+      "sha256": "d65fca09137dc4c8a204f9da8cb9db17426983c1b6388fbb8891556d5c2689bb",
+      "active_terms": 44538,
+      "first_observed_terms": 54,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-06",
+      "release": "2017-06-01",
+      "url": "https://release.geneontology.org/2017-06-01/ontology/go.obo",
+      "sha256": "65d794700f3b7ec07292f68fbd30ba6920f3a1d338325ad6cb921bf361d7ce2a",
+      "active_terms": 44616,
+      "first_observed_terms": 84,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-07",
+      "release": "2017-07-01",
+      "url": "https://release.geneontology.org/2017-07-01/ontology/go.obo",
+      "sha256": "3974643e1900b241b18581ed5f2263eb9207f8218b00392b25c63feb69223f5f",
+      "active_terms": 44844,
+      "first_observed_terms": 233,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-08",
+      "release": "2017-08-01",
+      "url": "https://release.geneontology.org/2017-08-01/ontology/go.obo",
+      "sha256": "414d56840600cb0021bfd8e499333de250f2de5e35ffee0294524bd737da3ddf",
+      "active_terms": 44890,
+      "first_observed_terms": 95,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-09",
+      "release": "2017-09-01",
+      "url": "https://release.geneontology.org/2017-09-01/ontology/go.obo",
+      "sha256": "967391360c1bfd8f8d5f84d3ca8270cb33749d668b09f2626e7a2340dee0adee",
+      "active_terms": 44931,
+      "first_observed_terms": 72,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-10",
+      "release": "2017-10-01",
+      "url": "https://release.geneontology.org/2017-10-01/ontology/go.obo",
+      "sha256": "cf5295e7f24ce832f42ac1a6745944b383e316589e131449a49320eabd883bac",
+      "active_terms": 44977,
+      "first_observed_terms": 58,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-11",
+      "release": "2017-11-01",
+      "url": "https://release.geneontology.org/2017-11-01/ontology/go.obo",
+      "sha256": "bed6e5db4f2728e483dc8f81502e1aad717bf93b39d9d6c97973a4c47150299d",
+      "active_terms": 44969,
+      "first_observed_terms": 43,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2017-12",
+      "release": "2017-12-01",
+      "url": "https://release.geneontology.org/2017-12-01/ontology/go.obo",
+      "sha256": "27d8dec320a64a8e4a9f32996bbdda3e336cd9dd24a98d22904ad00f15ace863",
+      "active_terms": 44955,
+      "first_observed_terms": 46,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-01",
+      "release": "2018-01-01",
+      "url": "https://release.geneontology.org/2018-01-01/ontology/go.obo",
+      "sha256": "23003e2c878fee1549f49017d82b245a1a36793fd532da7ae07f51bb43389146",
+      "active_terms": 45001,
+      "first_observed_terms": 60,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-02",
+      "release": "2018-02-01",
+      "url": "https://release.geneontology.org/2018-02-01/ontology/go.obo",
+      "sha256": "5a0f533581d7843787db4fe771af26d6535fbb76b4a0d27688791cea874820f1",
+      "active_terms": 44970,
+      "first_observed_terms": 22,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-03",
+      "release": "2018-03-10",
+      "url": "https://release.geneontology.org/2018-03-10/ontology/go.obo",
+      "sha256": "8542e9ab2bd8c75f62129fe9485d91d5b35fb7edf606c9d4f2221af5f37407db",
+      "active_terms": 44939,
+      "first_observed_terms": 120,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-04",
+      "release": "2018-04-02",
+      "url": "https://release.geneontology.org/2018-04-02/ontology/go.obo",
+      "sha256": "f98825a094b0841724f0d1b261ee5aa5e8c4bb0ce130f6219f413c0b2b24e8d9",
+      "active_terms": 44922,
+      "first_observed_terms": 26,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-05",
+      "release": "2018-05-20",
+      "url": "https://release.geneontology.org/2018-05-20/ontology/go.obo",
+      "sha256": "2626a1d26feb01c03c87e579a3e32b574d04f8f2a786cc15a41f2e8e4beecdd8",
+      "active_terms": 44970,
+      "first_observed_terms": 89,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-06",
+      "release": "2018-06-01",
+      "url": "https://release.geneontology.org/2018-06-01/ontology/go.obo",
+      "sha256": "4a888104657c716911abe7563138387f98d6fc9c5c1f3f61dd2558d1a04d33ca",
+      "active_terms": 44968,
+      "first_observed_terms": 12,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-07",
+      "release": "2018-07-02",
+      "url": "https://release.geneontology.org/2018-07-02/ontology/go.obo",
+      "sha256": "3ec81415c23e7439b7715206ee6d2b1e66618040fcc0768ce5d1e050f92c4ec2",
+      "active_terms": 44947,
+      "first_observed_terms": 17,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-08",
+      "release": "2018-08-09",
+      "url": "https://release.geneontology.org/2018-08-09/ontology/go.obo",
+      "sha256": "c68666f429d1e1df0816c4afa49f6f1f519713db7821f1b7e22731108b9ed932",
+      "active_terms": 45003,
+      "first_observed_terms": 77,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-09",
+      "release": "2018-09-05",
+      "url": "https://release.geneontology.org/2018-09-05/ontology/go.obo",
+      "sha256": "9aff6349aa127192291156a47ca60612c12fbb782718cbbeeb68f269dcda9cd3",
+      "active_terms": 45032,
+      "first_observed_terms": 33,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-10",
+      "release": "2018-10-08",
+      "url": "https://release.geneontology.org/2018-10-08/ontology/go.obo",
+      "sha256": "f4b8a396c417f80e27f9696e8f68235236873f5e82fa4035cdc44b57cf7cc698",
+      "active_terms": 45043,
+      "first_observed_terms": 34,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-11",
+      "release": "2018-11-15",
+      "url": "https://release.geneontology.org/2018-11-15/ontology/go.obo",
+      "sha256": "7524dbf67bb6ede0fe351c73b49287909c07fba8e7e061563f676dc8aa2ce540",
+      "active_terms": 45007,
+      "first_observed_terms": 26,
+      "missing_parent_edges": 0
+    },
+    {
+      "month": "2018-12",
+      "release": "2018-12-01",
+      "url": "https://release.geneontology.org/2018-12-01/ontology/go.obo",
+      "sha256": "8d3c1eeb16a9b68cf1de1ef717a4a2f527ab9b1d56eeb94d8844eaf2483e591b",
+      "active_terms": 45032,
+      "first_observed_terms": 26,
+      "missing_parent_edges": 0
+    }
+  ]
+}

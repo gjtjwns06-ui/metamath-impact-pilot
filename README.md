@@ -4,6 +4,10 @@ Metamath `set.mm`에서 기존 정리가 향후 30일 동안 새 증명에 얼�
 
 [실험·알고리즘·모델 보고서 PDF](output/pdf/metamath_impact_report_ko.pdf) · [전체 평가 결과와 모델 설정](results/summary.json)
 
+## Metamath·Gene Ontology 60개월 실험
+
+[월 단위 실험 결과](results/monthly_ablation_60/README.md)에서 결론 PDF, 설정별 표 18개, 추가 분석 결과와 재현용 입력을 확인할 수 있다.
+
 ## 다른 데이터셋에서 MSE·SCR 실험
 
 두 파일 `nodes.csv`(노드 ID, 최초 관측 구간)와 `edges.csv`(참조하는 노드, 참조받는 노드)를 준비하면 Historical Mean, Linear Trend, GraphSAGE, TGN, Preferential Attachment, PageRank, Ours(R002_C03)를 같은 기준으로 실행할 수 있다. 동봉 날짜별 Metamath 자료와 로컬 SNAP HEP 인용 목록은 제공한 변환기로 실행용 형식을 만든다.

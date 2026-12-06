@@ -1,0 +1,618 @@
+{
+  "source": "https://github.com/metamath/set.mm",
+  "branch": "develop",
+  "window": [
+    "2015-05",
+    "2020-04"
+  ],
+  "snapshot_selection": "Latest set.mm-changing first-parent revision visible at the end of each UTC calendar month.",
+  "baseline_sampling": "Existing pilot rule (600 high direct-use labels plus 1,200 deterministic hash-selected labels), then duplicate formal signatures collapsed.",
+  "retained_baseline_signatures": 1796,
+  "subsequent_sampling": "First observed complete theorem labels, with unchanged labels retained through edits and exact matching signatures treated as aliases.",
+  "edge_semantics": "Dependent theorem to retained prerequisite theorem present in its first observed monthly proof.",
+  "left_censoring": "Existing baseline candidates use period 0; snapshots do not observe short-lived proofs between monthly cutoffs.",
+  "nodes": 15902,
+  "edges": 252690,
+  "snapshots": [
+    {
+      "month": "2015-05",
+      "commit": "f264a9c510adc6b9eda7a348fa36c75f7f15fb50",
+      "commit_timestamp_utc": "2015-05-29T12:37:23+00:00",
+      "blob": "44c2d120a9d4aca53af3d91d8c53edb6c2e5356a",
+      "complete_theorem_labels": 24348,
+      "unique_theorem_signatures": 23892,
+      "added_nodes": 1796,
+      "added_edges": 14182
+    },
+    {
+      "month": "2015-06",
+      "commit": "a20c903ef81ee5cdbf3e99719970a2375e5cf1d5",
+      "commit_timestamp_utc": "2015-06-29T08:53:12+00:00",
+      "blob": "a598462ad1d38a062556b42528dd08848aaaef97",
+      "complete_theorem_labels": 25199,
+      "unique_theorem_signatures": 24734,
+      "added_nodes": 918,
+      "added_edges": 17319
+    },
+    {
+      "month": "2015-07",
+      "commit": "a20c903ef81ee5cdbf3e99719970a2375e5cf1d5",
+      "commit_timestamp_utc": "2015-06-29T08:53:12+00:00",
+      "blob": "a598462ad1d38a062556b42528dd08848aaaef97",
+      "complete_theorem_labels": 25199,
+      "unique_theorem_signatures": 24734,
+      "added_nodes": 0,
+      "added_edges": 0
+    },
+    {
+      "month": "2015-08",
+      "commit": "b52eacddd203940dfa7aaea48858f4742b791fd6",
+      "commit_timestamp_utc": "2015-08-14T18:53:50+00:00",
+      "blob": "98ba1728331b09043b3489a2d6e1092c7533f50f",
+      "complete_theorem_labels": 25368,
+      "unique_theorem_signatures": 24872,
+      "added_nodes": 191,
+      "added_edges": 3515
+    },
+    {
+      "month": "2015-09",
+      "commit": "a54a88cdeaa3be5234699358a1e77018da0ca56e",
+      "commit_timestamp_utc": "2015-09-27T03:49:43+00:00",
+      "blob": "929abcd0903465009d68ad5e07716438fee8c0b5",
+      "complete_theorem_labels": 26306,
+      "unique_theorem_signatures": 25819,
+      "added_nodes": 1259,
+      "added_edges": 21136
+    },
+    {
+      "month": "2015-10",
+      "commit": "1703c7e41d886c4daa70a013de39985b294a16c3",
+      "commit_timestamp_utc": "2015-10-30T20:01:53+00:00",
+      "blob": "9fa4a52fe87ef24845b51704a0932a3179ed957e",
+      "complete_theorem_labels": 27067,
+      "unique_theorem_signatures": 26580,
+      "added_nodes": 782,
+      "added_edges": 12207
+    },
+    {
+      "month": "2015-11",
+      "commit": "b18cd7683c819635104ad974a5603df6f2ca978f",
+      "commit_timestamp_utc": "2015-11-30T02:16:45+00:00",
+      "blob": "0b86f98f404213ffd2f57d96192cca0932a744ab",
+      "complete_theorem_labels": 27111,
+      "unique_theorem_signatures": 26625,
+      "added_nodes": 49,
+      "added_edges": 944
+    },
+    {
+      "month": "2015-12",
+      "commit": "b51d49674d85dba11542bb1f3f0a75ed9dcf0551",
+      "commit_timestamp_utc": "2015-12-25T04:33:56+00:00",
+      "blob": "651bb920f88784506251d5db18e7a93e654ba2bf",
+      "complete_theorem_labels": 27161,
+      "unique_theorem_signatures": 26660,
+      "added_nodes": 39,
+      "added_edges": 206
+    },
+    {
+      "month": "2016-01",
+      "commit": "b0599bbd9970bd16e964dc6d1c492e8508052a99",
+      "commit_timestamp_utc": "2016-01-29T17:32:43+00:00",
+      "blob": "8e39a081a2ff253167c5ea48fc19305682ddbe76",
+      "complete_theorem_labels": 27164,
+      "unique_theorem_signatures": 26663,
+      "added_nodes": 4,
+      "added_edges": 27
+    },
+    {
+      "month": "2016-02",
+      "commit": "6f8e41182cec54d13a1533fa7af7c0cb00480f28",
+      "commit_timestamp_utc": "2016-02-29T18:06:14+00:00",
+      "blob": "06a5b5999998412528c1fd17d061e37bb7fbc349",
+      "complete_theorem_labels": 27224,
+      "unique_theorem_signatures": 26723,
+      "added_nodes": 85,
+      "added_edges": 568
+    },
+    {
+      "month": "2016-03",
+      "commit": "570be52c5e0e243232567f14ddd1cf7272583893",
+      "commit_timestamp_utc": "2016-03-30T08:52:39+00:00",
+      "blob": "7ebf18b60eb7184a05de1e8ba52e81acb946a499",
+      "complete_theorem_labels": 27260,
+      "unique_theorem_signatures": 26757,
+      "added_nodes": 33,
+      "added_edges": 142
+    },
+    {
+      "month": "2016-04",
+      "commit": "881304f3bbd814c2816eb23cba1b02fd9143b1fe",
+      "commit_timestamp_utc": "2016-04-28T07:28:57+00:00",
+      "blob": "317be8b399fa6012b19409345d10137d4e2676ca",
+      "complete_theorem_labels": 27444,
+      "unique_theorem_signatures": 26964,
+      "added_nodes": 255,
+      "added_edges": 5958
+    },
+    {
+      "month": "2016-05",
+      "commit": "4417b95034cfcd25d183a29e3ed21c353a4ca1ba",
+      "commit_timestamp_utc": "2016-05-30T08:57:42+00:00",
+      "blob": "0dcd4bf6ea655d1a365656372d66bcf28234b8e6",
+      "complete_theorem_labels": 28260,
+      "unique_theorem_signatures": 27798,
+      "added_nodes": 875,
+      "added_edges": 10396
+    },
+    {
+      "month": "2016-06",
+      "commit": "928fae6fa0a9a68dff4aa939204616ad5ad88a2b",
+      "commit_timestamp_utc": "2016-06-30T17:15:23+00:00",
+      "blob": "4bf3f2a6923ed7d084c30c09ee64ec958388e32f",
+      "complete_theorem_labels": 28367,
+      "unique_theorem_signatures": 27905,
+      "added_nodes": 107,
+      "added_edges": 5860
+    },
+    {
+      "month": "2016-07",
+      "commit": "b63c9f518dceb7cb63c6c5de13bfc11a31783ac5",
+      "commit_timestamp_utc": "2016-07-18T06:02:20+00:00",
+      "blob": "143063b10bd08bf2b9686afa53526cc348e314a6",
+      "complete_theorem_labels": 28386,
+      "unique_theorem_signatures": 27925,
+      "added_nodes": 23,
+      "added_edges": 80
+    },
+    {
+      "month": "2016-08",
+      "commit": "6b38cec239efd33a2328b0ad5d2f24024413bab0",
+      "commit_timestamp_utc": "2016-08-19T00:00:07+00:00",
+      "blob": "3abac86cdbf740c5426e6d4d9ecdd37ab1fc345a",
+      "complete_theorem_labels": 28473,
+      "unique_theorem_signatures": 28012,
+      "added_nodes": 89,
+      "added_edges": 787
+    },
+    {
+      "month": "2016-09",
+      "commit": "ebe7b8f5c9c18e153c914962decf1251097e4191",
+      "commit_timestamp_utc": "2016-09-24T04:46:31+00:00",
+      "blob": "18b63f1ec42f0eac5c362c3cd75475ad6252195c",
+      "complete_theorem_labels": 28492,
+      "unique_theorem_signatures": 28031,
+      "added_nodes": 19,
+      "added_edges": 71
+    },
+    {
+      "month": "2016-10",
+      "commit": "bc8e4ad5798dfbcf87a2fe3fb631511294d55910",
+      "commit_timestamp_utc": "2016-10-16T04:54:09+00:00",
+      "blob": "671c254a6dd5fb2d7d178ee212e21c0520cb33eb",
+      "complete_theorem_labels": 28947,
+      "unique_theorem_signatures": 28486,
+      "added_nodes": 191,
+      "added_edges": 939
+    },
+    {
+      "month": "2016-11",
+      "commit": "bc8e4ad5798dfbcf87a2fe3fb631511294d55910",
+      "commit_timestamp_utc": "2016-10-16T04:54:09+00:00",
+      "blob": "671c254a6dd5fb2d7d178ee212e21c0520cb33eb",
+      "complete_theorem_labels": 28947,
+      "unique_theorem_signatures": 28486,
+      "added_nodes": 0,
+      "added_edges": 0
+    },
+    {
+      "month": "2016-12",
+      "commit": "d3c116ab7db67993e022b3007b3f3ef508ec296d",
+      "commit_timestamp_utc": "2016-12-31T21:35:05+00:00",
+      "blob": "c631c48968d860e68cdac60adc9bb9728b194148",
+      "complete_theorem_labels": 28213,
+      "unique_theorem_signatures": 27766,
+      "added_nodes": 355,
+      "added_edges": 4990
+    },
+    {
+      "month": "2017-01",
+      "commit": "88b5c2a07cd93af41d256ce85a9bd40a0acf51dd",
+      "commit_timestamp_utc": "2017-01-31T21:16:59+00:00",
+      "blob": "35a647e39c687cfff1633942d1d7886039768fa8",
+      "complete_theorem_labels": 28429,
+      "unique_theorem_signatures": 27991,
+      "added_nodes": 652,
+      "added_edges": 9769
+    },
+    {
+      "month": "2017-02",
+      "commit": "82881f5f357b658e184133c7b7096abdf364e199",
+      "commit_timestamp_utc": "2017-02-22T00:18:36+00:00",
+      "blob": "28977de13655a0b687ba1c0ae56511d6eee2a213",
+      "complete_theorem_labels": 28518,
+      "unique_theorem_signatures": 28067,
+      "added_nodes": 73,
+      "added_edges": 224
+    },
+    {
+      "month": "2017-03",
+      "commit": "ceddb016b6450c6ee9f6f811196345a4e9395838",
+      "commit_timestamp_utc": "2017-03-01T10:10:32+00:00",
+      "blob": "64156f98e4e56781577d00c390e6c233038e961d",
+      "complete_theorem_labels": 28583,
+      "unique_theorem_signatures": 28132,
+      "added_nodes": 65,
+      "added_edges": 635
+    },
+    {
+      "month": "2017-04",
+      "commit": "71e7fcce0492c7da4224fbcd063d30a20545dd09",
+      "commit_timestamp_utc": "2017-04-28T16:47:04+00:00",
+      "blob": "65f2b1123ede536536bc3d73836b172eea9b5284",
+      "complete_theorem_labels": 28798,
+      "unique_theorem_signatures": 28282,
+      "added_nodes": 150,
+      "added_edges": 4184
+    },
+    {
+      "month": "2017-05",
+      "commit": "285ac8b75204fc0effea8fc8ed5355f7bbef5acd",
+      "commit_timestamp_utc": "2017-05-19T21:50:25+00:00",
+      "blob": "12921db7d4df14a80a17f5096550c469b1cd8ebf",
+      "complete_theorem_labels": 29022,
+      "unique_theorem_signatures": 28505,
+      "added_nodes": 224,
+      "added_edges": 2392
+    },
+    {
+      "month": "2017-06",
+      "commit": "1c2e67c23ac5f5f77e9eb03bff16b9b7007870ec",
+      "commit_timestamp_utc": "2017-06-30T02:48:42+00:00",
+      "blob": "8c31272cf692b624eea61035d76569ce58c326a8",
+      "complete_theorem_labels": 29057,
+      "unique_theorem_signatures": 28539,
+      "added_nodes": 34,
+      "added_edges": 118
+    },
+    {
+      "month": "2017-07",
+      "commit": "62d5c5bd95d07292934b7e65269aefa6bfa10df2",
+      "commit_timestamp_utc": "2017-07-28T19:18:03+00:00",
+      "blob": "9011dcffc740944e3064c38a21e66929a30298fb",
+      "complete_theorem_labels": 29147,
+      "unique_theorem_signatures": 28627,
+      "added_nodes": 90,
+      "added_edges": 2897
+    },
+    {
+      "month": "2017-08",
+      "commit": "270904b9443d8c2843cfd5c7cb7c86025f8e29c0",
+      "commit_timestamp_utc": "2017-08-30T00:58:06+00:00",
+      "blob": "b84cfa46f8a0911ae853b74d4ae5e8d0421d2d6c",
+      "complete_theorem_labels": 29153,
+      "unique_theorem_signatures": 28704,
+      "added_nodes": 100,
+      "added_edges": 815
+    },
+    {
+      "month": "2017-09",
+      "commit": "c9f34eb51983ef4488521bcde52c1a05188593df",
+      "commit_timestamp_utc": "2017-09-28T18:33:55+00:00",
+      "blob": "db6d3638b4aeca76d66bfb7938d73ffcaadbc310",
+      "complete_theorem_labels": 29183,
+      "unique_theorem_signatures": 28733,
+      "added_nodes": 30,
+      "added_edges": 1050
+    },
+    {
+      "month": "2017-10",
+      "commit": "2da7a56073cda9babeabcc2ae3f9f1ebbd6ad953",
+      "commit_timestamp_utc": "2017-10-30T10:23:01+00:00",
+      "blob": "a787c1c40027a4a9de9f6945076fb35b6115a519",
+      "complete_theorem_labels": 29876,
+      "unique_theorem_signatures": 29414,
+      "added_nodes": 696,
+      "added_edges": 10093
+    },
+    {
+      "month": "2017-11",
+      "commit": "a4755238caa016928f34a1a98e274195e8a16ce5",
+      "commit_timestamp_utc": "2017-11-30T03:11:20+00:00",
+      "blob": "aa0a10cf5ef4ecdaf9f3059597381fb14e6f78ab",
+      "complete_theorem_labels": 30362,
+      "unique_theorem_signatures": 29660,
+      "added_nodes": 246,
+      "added_edges": 4691
+    },
+    {
+      "month": "2017-12",
+      "commit": "cee0f7024a3eecef20ea41fb61a1e5667ec8246e",
+      "commit_timestamp_utc": "2017-12-31T07:38:05+00:00",
+      "blob": "baf3f67966352f37d508b5bcd11acd55a77b2aa8",
+      "complete_theorem_labels": 29872,
+      "unique_theorem_signatures": 29153,
+      "added_nodes": 461,
+      "added_edges": 7979
+    },
+    {
+      "month": "2018-01",
+      "commit": "7b6866787c52b42326de1adccd8c4201080dcbca",
+      "commit_timestamp_utc": "2018-01-31T05:43:07+00:00",
+      "blob": "73e6c5bcc50feac2240753686efd0475af2ff7b4",
+      "complete_theorem_labels": 30019,
+      "unique_theorem_signatures": 29361,
+      "added_nodes": 265,
+      "added_edges": 5668
+    },
+    {
+      "month": "2018-02",
+      "commit": "5af4355ad809197dcf487813333b30f082684a5f",
+      "commit_timestamp_utc": "2018-02-28T23:36:35+00:00",
+      "blob": "3d5aa369500f61e85a40272d7534567ccb870530",
+      "complete_theorem_labels": 29983,
+      "unique_theorem_signatures": 29313,
+      "added_nodes": 1,
+      "added_edges": 2
+    },
+    {
+      "month": "2018-03",
+      "commit": "354b5f34e7ad958303475990ee24046764d4bf46",
+      "commit_timestamp_utc": "2018-03-22T15:28:46+00:00",
+      "blob": "b258c6f119ad33885feb15f61487671cd448eaee",
+      "complete_theorem_labels": 30248,
+      "unique_theorem_signatures": 29572,
+      "added_nodes": 256,
+      "added_edges": 5493
+    },
+    {
+      "month": "2018-04",
+      "commit": "22c79179a5d26476639a2e8419d4eb7016577d51",
+      "commit_timestamp_utc": "2018-04-30T20:38:34+00:00",
+      "blob": "ee902265e6e4d06e06d1e675885d6620ebacd266",
+      "complete_theorem_labels": 30344,
+      "unique_theorem_signatures": 29651,
+      "added_nodes": 79,
+      "added_edges": 2278
+    },
+    {
+      "month": "2018-05",
+      "commit": "879706be1927e7228e72a34d88165648dbeca00b",
+      "commit_timestamp_utc": "2018-05-28T21:56:16+00:00",
+      "blob": "9d616d2beace428331ce50e3f01e9671afcd8ddb",
+      "complete_theorem_labels": 30479,
+      "unique_theorem_signatures": 29771,
+      "added_nodes": 112,
+      "added_edges": 2148
+    },
+    {
+      "month": "2018-06",
+      "commit": "b779c9c9be20607c6b5b2016208d186c6925adbb",
+      "commit_timestamp_utc": "2018-06-25T00:08:30+00:00",
+      "blob": "c5dbac63a8ebf74230bd8066ce3016eba887bc34",
+      "complete_theorem_labels": 30556,
+      "unique_theorem_signatures": 29844,
+      "added_nodes": 128,
+      "added_edges": 3124
+    },
+    {
+      "month": "2018-07",
+      "commit": "2012d0e56ee4a8e4f8ffebda5a70b5b486c07e34",
+      "commit_timestamp_utc": "2018-07-28T22:25:43+00:00",
+      "blob": "88cd4d75366c1fa0a36431a581874710cd72c996",
+      "complete_theorem_labels": 30674,
+      "unique_theorem_signatures": 29958,
+      "added_nodes": 115,
+      "added_edges": 1730
+    },
+    {
+      "month": "2018-08",
+      "commit": "72c6a21f6212236019906fccf29dfd783b0df4fc",
+      "commit_timestamp_utc": "2018-08-30T22:33:00+00:00",
+      "blob": "c5ed477ec7e00761baddba9ecf8c0de116167007",
+      "complete_theorem_labels": 30793,
+      "unique_theorem_signatures": 30079,
+      "added_nodes": 122,
+      "added_edges": 1145
+    },
+    {
+      "month": "2018-09",
+      "commit": "3942c39e094972779838f87109a44eff7f0bded7",
+      "commit_timestamp_utc": "2018-09-30T17:57:26+00:00",
+      "blob": "74246a4c54e3f3d2768b0d9cde8e08300fce3e42",
+      "complete_theorem_labels": 31155,
+      "unique_theorem_signatures": 30429,
+      "added_nodes": 379,
+      "added_edges": 6305
+    },
+    {
+      "month": "2018-10",
+      "commit": "7e4f7e35a4b4ce0283075cd54d106d361984c653",
+      "commit_timestamp_utc": "2018-10-31T23:39:59+00:00",
+      "blob": "a496e5c0ac4399c612d894b60a795053b173e017",
+      "complete_theorem_labels": 31662,
+      "unique_theorem_signatures": 30929,
+      "added_nodes": 523,
+      "added_edges": 10160
+    },
+    {
+      "month": "2018-11",
+      "commit": "f092947391664dc706fb640d8f81a04a92612c6c",
+      "commit_timestamp_utc": "2018-11-25T13:05:41+00:00",
+      "blob": "06ef2cc5a85e734b3219966cebdb785985a868b5",
+      "complete_theorem_labels": 31693,
+      "unique_theorem_signatures": 30960,
+      "added_nodes": 62,
+      "added_edges": 1041
+    },
+    {
+      "month": "2018-12",
+      "commit": "bb8ad4948403d87546deea46fe8f8878104bf601",
+      "commit_timestamp_utc": "2018-12-30T18:32:18+00:00",
+      "blob": "caf6ba5aff9d11f246abaf8054f9e4581ef5b43c",
+      "complete_theorem_labels": 31846,
+      "unique_theorem_signatures": 31094,
+      "added_nodes": 137,
+      "added_edges": 1222
+    },
+    {
+      "month": "2019-01",
+      "commit": "6206b7b93cda64aa7970feebff746170bdbef051",
+      "commit_timestamp_utc": "2019-01-19T21:28:02+00:00",
+      "blob": "25853fd782fc3ea4c917402254457e67504f0259",
+      "complete_theorem_labels": 31847,
+      "unique_theorem_signatures": 31094,
+      "added_nodes": 0,
+      "added_edges": 0
+    },
+    {
+      "month": "2019-02",
+      "commit": "7a830534188d529dd150b6db21e1529f75f19f72",
+      "commit_timestamp_utc": "2019-02-27T01:27:00+00:00",
+      "blob": "ec2e7c8fda3a1c51a118eba3888565a932233a76",
+      "complete_theorem_labels": 32098,
+      "unique_theorem_signatures": 31343,
+      "added_nodes": 254,
+      "added_edges": 4804
+    },
+    {
+      "month": "2019-03",
+      "commit": "f7ffc8d12214b22e79e391158cf985f6050b3d3a",
+      "commit_timestamp_utc": "2019-03-30T23:33:26+00:00",
+      "blob": "8d14f4a0cfaf9153464833bb81711bc725266e24",
+      "complete_theorem_labels": 32212,
+      "unique_theorem_signatures": 31458,
+      "added_nodes": 127,
+      "added_edges": 2017
+    },
+    {
+      "month": "2019-04",
+      "commit": "56b89eb63c7956d769fd244dcd416c84cb9cf6b2",
+      "commit_timestamp_utc": "2019-04-30T18:24:24+00:00",
+      "blob": "69b20507529bddc5bc8b0abf020d37971a18cd2b",
+      "complete_theorem_labels": 32062,
+      "unique_theorem_signatures": 31594,
+      "added_nodes": 252,
+      "added_edges": 3309
+    },
+    {
+      "month": "2019-05",
+      "commit": "880affa44eec776a2c3870a7c3848cd1a003b0cf",
+      "commit_timestamp_utc": "2019-05-31T16:23:27+00:00",
+      "blob": "1c2a51caefa1a3c19746581f4c89092d68a58bf9",
+      "complete_theorem_labels": 32301,
+      "unique_theorem_signatures": 31824,
+      "added_nodes": 230,
+      "added_edges": 2612
+    },
+    {
+      "month": "2019-06",
+      "commit": "92e795ab044d956e9034dd5a1a588d2107c3c7b0",
+      "commit_timestamp_utc": "2019-06-30T17:09:33+00:00",
+      "blob": "851c13c445ec6781ac910bb76f968108498efbcb",
+      "complete_theorem_labels": 32651,
+      "unique_theorem_signatures": 32115,
+      "added_nodes": 274,
+      "added_edges": 3558
+    },
+    {
+      "month": "2019-07",
+      "commit": "98bc51f692bf8ca4a5181ad6be7d0102b862084a",
+      "commit_timestamp_utc": "2019-07-31T17:38:37+00:00",
+      "blob": "2151cd1cbc39fe7fac11e152971652fcec688197",
+      "complete_theorem_labels": 32843,
+      "unique_theorem_signatures": 32276,
+      "added_nodes": 103,
+      "added_edges": 922
+    },
+    {
+      "month": "2019-08",
+      "commit": "624a2218e46c3828c7c940516906af39a4cf4b55",
+      "commit_timestamp_utc": "2019-08-28T04:48:34+00:00",
+      "blob": "fea5214e5a21b4985e91441448da14d5f7862eb9",
+      "complete_theorem_labels": 32965,
+      "unique_theorem_signatures": 32395,
+      "added_nodes": 119,
+      "added_edges": 2183
+    },
+    {
+      "month": "2019-09",
+      "commit": "19dd6d1cd7a6641fb91aaed743bc4590124158ae",
+      "commit_timestamp_utc": "2019-09-29T22:48:25+00:00",
+      "blob": "d83fcd58fac0287f7b9d7843fdcc17b8634e7ae7",
+      "complete_theorem_labels": 33076,
+      "unique_theorem_signatures": 32497,
+      "added_nodes": 106,
+      "added_edges": 1273
+    },
+    {
+      "month": "2019-10",
+      "commit": "aa51fd4ce824802006529b277b4cf2dce264995d",
+      "commit_timestamp_utc": "2019-10-31T00:31:44+00:00",
+      "blob": "d5af1e80270545e610a6ce6afa36a54fa1464e02",
+      "complete_theorem_labels": 33286,
+      "unique_theorem_signatures": 32691,
+      "added_nodes": 192,
+      "added_edges": 2951
+    },
+    {
+      "month": "2019-11",
+      "commit": "3319a1aa62f74bbf719eb5e9d6cd6e260c64bd72",
+      "commit_timestamp_utc": "2019-11-30T21:29:21+00:00",
+      "blob": "d220f68ed81ffa5bb824d132584cade2edec7775",
+      "complete_theorem_labels": 33563,
+      "unique_theorem_signatures": 32884,
+      "added_nodes": 191,
+      "added_edges": 4364
+    },
+    {
+      "month": "2019-12",
+      "commit": "f95b9b427eaedf4c18b794f357df2de71ba9d4f6",
+      "commit_timestamp_utc": "2019-12-31T16:37:13+00:00",
+      "blob": "12064f2dcc4a7e7f48f7984785a849997f7a3f54",
+      "complete_theorem_labels": 34283,
+      "unique_theorem_signatures": 33535,
+      "added_nodes": 703,
+      "added_edges": 20467
+    },
+    {
+      "month": "2020-01",
+      "commit": "07d3d8cfe2f78f1f58cb0354931008a84ba27795",
+      "commit_timestamp_utc": "2020-01-31T19:20:28+00:00",
+      "blob": "d9c763850df4e8617e7eee8e8f53d761388f40d8",
+      "complete_theorem_labels": 34709,
+      "unique_theorem_signatures": 33930,
+      "added_nodes": 479,
+      "added_edges": 6542
+    },
+    {
+      "month": "2020-02",
+      "commit": "3e902196da1296bd36c12b6b87db5cea567c9ad8",
+      "commit_timestamp_utc": "2020-02-29T19:16:15+00:00",
+      "blob": "8b64d3c14b3f25b838d2fbcaccf05532bd062a95",
+      "complete_theorem_labels": 34905,
+      "unique_theorem_signatures": 34126,
+      "added_nodes": 210,
+      "added_edges": 3215
+    },
+    {
+      "month": "2020-03",
+      "commit": "47ddcf6d4dcbec5a9031722f64056c19ebcb3c37",
+      "commit_timestamp_utc": "2020-03-31T19:33:31+00:00",
+      "blob": "23b0803c50f07cd0a07f7bb4ee5a488501804f44",
+      "complete_theorem_labels": 35154,
+      "unique_theorem_signatures": 34382,
+      "added_nodes": 263,
+      "added_edges": 3188
+    },
+    {
+      "month": "2020-04",
+      "commit": "8ecb5bb51ba9f8b21e7d796bd91c0e1ae11b7169",
+      "commit_timestamp_utc": "2020-04-30T21:46:28+00:00",
+      "blob": "a312ac6f3c447428688cff6361a2e24ff70e950b",
+      "complete_theorem_labels": 35463,
+      "unique_theorem_signatures": 34691,
+      "added_nodes": 329,
+      "added_edges": 6795
+    }
+  ]
+}

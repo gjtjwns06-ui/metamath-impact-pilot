@@ -1,0 +1,41 @@
+{
+  "seed": 0,
+  "k_values": [
+    25,
+    50,
+    100
+  ],
+  "default": {
+    "L": 6,
+    "H": 3,
+    "gamma": 0.5
+  },
+  "sweep": {
+    "L": [
+      3,
+      12
+    ],
+    "H": [
+      1,
+      6
+    ],
+    "gamma": [
+      0,
+      0.25,
+      0.75,
+      1
+    ]
+  },
+  "datasets": [
+    {
+      "name": "metamath-monthly",
+      "nodes": "nodes.csv",
+      "edges": "edges.csv",
+      "period_unit": "calendar month",
+      "train_cutoff": 30,
+      "validation_cutoff": 40,
+      "observation_end": 59,
+      "allow_same_period": true
+    }
+  ]
+}
