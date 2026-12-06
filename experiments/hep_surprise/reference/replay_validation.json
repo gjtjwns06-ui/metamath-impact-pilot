@@ -1,0 +1,23 @@
+{
+  "status": "COMPLETE",
+  "dataset_setting_cases": 18,
+  "model_rows": 126,
+  "mean_and_sd_metrics_compared": 504,
+  "paired_rows_compared": 432,
+  "paired_rows_with_ci": 384,
+  "max_absolute_error": {
+    "means": 0.0,
+    "standard_deviations": 0.0,
+    "paired_fields": 2.7755575615628914e-17
+  },
+  "run_seconds": 143.15936796506867,
+  "threads": 4,
+  "runtime": {
+    "python": "3.10.12",
+    "numpy": "2.1.3",
+    "torch": "2.5.1+cu124",
+    "threadpoolctl": "3.6.0",
+    "gpu": "NVIDIA GeForce RTX 4090"
+  },
+  "experiment_json_sha256": "c234115766bec0afe139361b54f69ffbcc3aac02bc064c3a939a2ddbbee6f4c5"
+}

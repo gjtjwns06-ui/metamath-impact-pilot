@@ -1,0 +1,17 @@
+{
+  "predictions_verified": 126,
+  "archived_aggregate_cells_reproduced": 504,
+  "paired_comparisons": 432,
+  "comparisons_with_bootstrap_intervals": 384,
+  "monthly_rows": 742,
+  "available_score_cells": 2968,
+  "resampling": "Exhaustive circular paired block bootstrap of origin-level differences",
+  "block_size": "max(2, H)",
+  "confidence_level_nominal": 0.95,
+  "multiplicity": "Bonferroni within each setting",
+  "phase": "REUSED TEST / EXPLORATORY",
+  "seeds": [
+    0
+  ],
+  "seconds": 21.049636092036963
+}

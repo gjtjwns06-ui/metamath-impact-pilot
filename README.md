@@ -40,6 +40,10 @@ python -m temporal_surprise report --output .runs/metamath
 
 전체 스윕의 표는 `.runs/metamath/report.md`에 생성된다. `all_model_metrics.csv`는 모든 모델, `ablation_summary.csv`는 설정별 외부 최고 모델과 Ours, `paired_intervals.csv`는 Ours와 각 벤치마크의 직접 비교를 담는다. `monthly_metrics.csv`와 날짜별 원시 예측도 저장된다.
 
+## HepTh·HepPh 논문 인용 그래프
+
+[HepTh·HepPh 재현 README](experiments/hep_surprise/README.md)에 두 SNAP 데이터의 해시 검증·전처리, 기준 설정 `L=6개월, H=3개월, γ=0.5, seed=0`, 월별 분할과 어블레이션 실행법을 담았다. 별도 설정 파일로 두 데이터셋의 전체 표를 생성할 수 있다. [실제 설정 JSON](experiments/hep_surprise/experiment.json) · [최종 결과와 신뢰구간](experiments/hep_surprise/reference/final_report_ko.md)
+
 ## 실험 진행 방식
 
 1. **기존 정리 표본 선정.** 2024년 8월 31일 기준으로 직접 사용 수가 가장 높았던 정리 600개와, 나머지 정리 가운데 라벨 해시로 고른 1,200개를 남겼다. 이후 관측된 고유 신규 정리 1,414개를 추가했다.

@@ -1,0 +1,28 @@
+{
+  "seed": 0,
+  "k_values": [25, 50, 100],
+  "default": {"L": 6, "H": 3, "gamma": 0.5},
+  "sweep": {"L": [3, 12], "H": [1, 6], "gamma": [0, 0.25, 0.75, 1]},
+  "datasets": [
+    {
+      "name": "cit-HepTh",
+      "nodes": "../../.runs/hep/inputs/cit-HepTh/nodes.csv",
+      "edges": "../../.runs/hep/inputs/cit-HepTh/edges.csv",
+      "train_cutoff": 21,
+      "validation_cutoff": 28,
+      "observation_end": 36,
+      "period_unit": "arXiv accession month",
+      "allow_same_period": false
+    },
+    {
+      "name": "cit-HepPh",
+      "nodes": "../../.runs/hep/inputs/cit-HepPh/nodes.csv",
+      "edges": "../../.runs/hep/inputs/cit-HepPh/edges.csv",
+      "train_cutoff": 21,
+      "validation_cutoff": 28,
+      "observation_end": 36,
+      "period_unit": "arXiv accession month",
+      "allow_same_period": false
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "prefix_nodes": 5000,
+  "datasets": {
+    "cit-HepTh": {
+      "filename": "cit-HepTh.txt.gz",
+      "url": "https://snap.stanford.edu/data/cit-HepTh.txt.gz",
+      "bytes": 1317497,
+      "sha256": "7df944b502bd7b687b0e7e94ba9b0a87f202693254558ae5f8ea45657697eb32",
+      "nodes": 5057,
+      "edges": 13391,
+      "first_month": "1992-01",
+      "last_month": "1995-01",
+      "normalized_sha256": {
+        "nodes.csv": "6bb113aae3edb7ddf93b55ee0d537660de71ca198c2f46c7d4d5255788821707",
+        "edges.csv": "18085e736e9b2d2b291df9d290007c7fa5074a17489d2f00375a3860607d6228"
+      }
+    },
+    "cit-HepPh": {
+      "filename": "cit-HepPh.txt.gz",
+      "url": "https://snap.stanford.edu/data/cit-HepPh.txt.gz",
+      "bytes": 1664504,
+      "sha256": "917e77b3344aed33fd2d849443c9512b7c528b9dc87251d4245fb3777bbe4128",
+      "nodes": 5114,
+      "edges": 15054,
+      "first_month": "1992-03",
+      "last_month": "1995-03",
+      "normalized_sha256": {
+        "nodes.csv": "7375d34e0d559569290b2590ae5aa5f767fe5b36900713e0705416d27b037ee9",
+        "edges.csv": "5af4e7e405bd05be9b11c38c775d824b73f582f81e86ae14ff2a9cda9f660917"
+      }
+    }
+  }
+}
